@@ -77,6 +77,7 @@ The site's address is set in one place: `siteUrl` in `site.config.json`, current
 
 ## Google Analytics 4 and Search Console
 1. **GA4:** analytics.google.com > Admin > Create property > Web data stream for clientdrivenvisibility.com. Copy the measurement ID (`G-…`) into `ga4Id` in `site/assets/config.js`. Tracking only runs on the live site.
+   **Tag Manager:** the container ID (`GTM-…`) goes in `gtmId` in the same file and loads next to GA4. Every event below is also pushed to the container under the same name, so a Custom Event trigger can use it. Don't add a tag in the container that sends to the same GA4 property (`ga4Id`), or visits and events are counted twice.
 2. **Key events:** in GA4 > Admin > Data display > Events, turn on **Mark as key event** for `generate_lead` (booking or contact form sent; contact forms carry the `topic`, so Setup inquiries show up as `topic = The Visibility Setup`), `toolkit_unlock` (attendee entered the code) and `booking_time_selected` (a visitor picked a time). Note: Cal.com's embed doesn't report a time being picked, so with Cal.com `booking_time_selected` stays at zero, and finished Cal.com bookings arrive as `generate_lead` with `method = cal`.
 3. **Events the site sends:**
 

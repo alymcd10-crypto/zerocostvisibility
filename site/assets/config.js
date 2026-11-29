@@ -3,6 +3,9 @@ window.SITE_CONFIG = {
   // Google Analytics 4 measurement ID, from GA4 > Admin > Data streams > Web.
   // Looks like 'G-ABC123XYZ'. Leave empty to turn tracking off.
   ga4Id: 'G-S75HCLD4WK',
+  // Google Tag Manager container ID, from tagmanager.google.com. Looks like 'GTM-ABC1234'.
+  // Loads next to GA4 above. Leave empty to turn the container off.
+  gtmId: 'GTM-NK82DDJB',
 /*{{#live}}*/
   // How the Book page takes bookings:
   //   'built-in'  the site's own calendar (Liz gets an email per request, confirms by hand)

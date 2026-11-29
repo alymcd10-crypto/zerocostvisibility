@@ -159,7 +159,7 @@ A six-part review scored the site 3 out of 4 on copy, visuals, colour, type, spa
 | QR codes | Both point to zerocostvisibility.netlify.app. If the site moves to its own domain, the codes must be remade or the old address kept forwarding. |
 | Booking | Cal.com, event "visibility-session". Payment is taken in Cal.com. |
 | Forms | Contact, booking fallback and toolkit sign-in go to Netlify Forms. |
-| Tracking | Google Analytics 4 (G-S75HCLD4WK). Records button clicks, form sends, toolkit unlocks, and which QR code brought each visitor. |
+| Tracking | Google Analytics 4 (G-S75HCLD4WK) and a Google Tag Manager container (GTM-NK82DDJB). Records button clicks, form sends, toolkit unlocks, and which QR code brought each visitor. |
 | Search listing | The site tells Google about Liz, the session and its price, and the December event with its venue. |
 | Checks | 28 automated browser checks run before each change goes out. All pass. |
 
