@@ -392,6 +392,26 @@ await step('GA4 tag loads with the site\'s measurement ID', async () => {
   assert.deepEqual(config, ['config', 'G-S75HCLD4WK']);
 });
 
+await step('Tag Manager container loads and receives the custom events', async () => {
+  assert.ok(gaRequests.some((u) => u.includes('gtm.js?id=GTM-NK82DDJB')), `requests: ${gaRequests.slice(0, 4)}`);
+  await page.goto(BASE + '/');
+  const result = await page.evaluate(() => {
+    const el = document.querySelector('[data-track]');
+    el.addEventListener('click', (e) => e.preventDefault());
+    el.click();
+    const plain = window.dataLayer.filter((e) => e && typeof e.event === 'string');
+    return {
+      name: el.getAttribute('data-track'),
+      started: plain.some((e) => e.event === 'gtm.js' && typeof e['gtm.start'] === 'number'),
+      pushed: plain.filter((e) => e.event !== 'gtm.js'),
+    };
+  });
+  assert.ok(result.started, 'gtm.start was not pushed');
+  const click = result.pushed.find((e) => e.event === result.name);
+  assert.ok(click && 'location' in click && 'link_text' in click, JSON.stringify(result.pushed));
+  assert.ok((await events(page)).some(([n]) => n === result.name));
+});
+
 await step('no JavaScript errors on any page', async () => assert.deepEqual(consoleErrors, []));
 await browser.close();
 

@@ -21,8 +21,23 @@
     gtag('js', new Date());
     gtag('config', CONFIG.ga4Id);
   }
+  // Google Tag Manager container, loaded next to the GA4 tag above. Both share window.dataLayer.
+  if (CONFIG.gtmId && isLive) {
+    window.dataLayer.push({ 'gtm.start': new Date().getTime(), event: 'gtm.js' });
+    var gtm = document.createElement('script');
+    gtm.async = true;
+    gtm.src = 'https://www.googletagmanager.com/gtm.js?id=' + encodeURIComponent(CONFIG.gtmId);
+    document.head.appendChild(gtm);
+  }
   function track(name, data) {
     try { window.gtag('event', name, data || {}); } catch (e) {}
+    // Same event in the form Tag Manager "Custom Event" triggers listen for. gtag.js ignores it,
+    // so GA4 does not count it twice.
+    try {
+      var push = { event: name };
+      for (var key in (data || {})) { if (key !== 'event') push[key] = data[key]; }
+      window.dataLayer.push(push);
+    } catch (e) {}
   }
 
   // Any link or button with data-track="event_name" (and optional data-track-location) is tracked.
