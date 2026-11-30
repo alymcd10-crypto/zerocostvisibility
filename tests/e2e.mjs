@@ -386,10 +386,32 @@ if (SHOTS) {
 }
 
 await step('GA4 tag loads with the site\'s measurement ID', async () => {
-  assert.ok(gaRequests.some((u) => u.includes('gtag/js?id=G-S75HCLD4WK')), `requests: ${gaRequests.slice(0, 2)}`);
+  assert.ok(gaRequests.some((u) => u.includes('gtag/js?id=G-BCQSFNG9DF')), `requests: ${gaRequests.slice(0, 2)}`);
   await page.goto(BASE + '/');
   const config = await page.evaluate(() => (window.dataLayer || []).map((a) => Array.from(a)).find((a) => a[0] === 'config'));
-  assert.deepEqual(config, ['config', 'G-S75HCLD4WK']);
+  assert.deepEqual(config, ['config', 'G-BCQSFNG9DF']);
+});
+
+await step('no Tag Manager container or other measurement ID is requested; custom events still reach the dataLayer', async () => {
+  // gtmId is empty in assets/config.js, so the only Google request is the GA4 tag.
+  const stray = gaRequests.filter((u) => !u.includes('gtag/js?id=G-BCQSFNG9DF'));
+  assert.deepEqual(stray, []);
+  await page.goto(BASE + '/');
+  const result = await page.evaluate(() => {
+    const el = document.querySelector('[data-track]');
+    el.addEventListener('click', (e) => e.preventDefault());
+    el.click();
+    const plain = window.dataLayer.filter((e) => e && typeof e.event === 'string');
+    return {
+      name: el.getAttribute('data-track'),
+      started: plain.some((e) => e.event === 'gtm.js' && typeof e['gtm.start'] === 'number'),
+      pushed: plain.filter((e) => e.event !== 'gtm.js'),
+    };
+  });
+  assert.equal(result.started, false, 'gtm.start was pushed although no container is configured');
+  const click = result.pushed.find((e) => e.event === result.name);
+  assert.ok(click && 'location' in click && 'link_text' in click, JSON.stringify(result.pushed));
+  assert.ok((await events(page)).some(([n]) => n === result.name));
 });
 
 await step('no JavaScript errors on any page', async () => assert.deepEqual(consoleErrors, []));
