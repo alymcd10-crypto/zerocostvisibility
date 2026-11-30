@@ -23,6 +23,7 @@ const browser = await chromium.launch();
 const ctx = await browser.newContext({ viewport: { width: 1280, height: 900 } });
 // __SITE_LIVE__ makes site.js submit forms and send events as it does on Netlify.
 await ctx.addInitScript(() => { window.__SITE_LIVE__ = true; });
+await ctx.route('https://connect.facebook.net/**', (r) => r.fulfill({ contentType: 'text/javascript', body: '' }));
 await ctx.route('https://www.googletagmanager.com/**', (r) => r.fulfill({ contentType: 'text/javascript', body: '' }));
 const page = await ctx.newPage();
 
@@ -212,6 +213,7 @@ await step('/contact form posts form-name=contact with every field', async () =>
 // ---- 6. Phone width: layout and accessibility
 const axe = readFileSync(new URL('../node_modules/axe-core/axe.min.js', import.meta.url), 'utf8');
 const phone = await browser.newContext({ viewport: { width: 390, height: 844 }, deviceScaleFactor: 2 });
+await phone.route('https://connect.facebook.net/**', (r) => r.fulfill({ contentType: 'text/javascript', body: '' }));
 await phone.route('https://www.googletagmanager.com/**', (r) => r.fulfill({ contentType: 'text/javascript', body: '' }));
 await phone.addCookies(await ctx.cookies());
 const mp = await phone.newPage();
