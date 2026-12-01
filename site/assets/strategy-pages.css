@@ -1,0 +1,37 @@
+/* Draft strategy pages (/strategy-session, /system, /about, /speaking).
+   Loaded after site.css on those pages only. A few layout rules in site.css are built only
+   when offers are live, so the ones these pages use are repeated here to look the same in
+   either mode. Built into Deploy Previews only until the pages launch (scripts/build.mjs). */
+.page-hero{display:flex;flex-direction:column;gap:20px;padding-block:72px 56px;max-width:860px}
+@media (max-width:700px){.page-hero{padding-block:40px 32px}}
+.claim{font-family:var(--display);font-size:clamp(21px,2vw,25px);line-height:1.35;color:var(--ink);max-width:36em;padding-left:18px;border-left:2px solid var(--gold)}
+.stack{max-width:860px;display:flex;flex-direction:column;gap:18px}
+.covers-list{margin:0;padding:0;list-style:none;border-top:1px solid var(--line)}
+.covers-list li{padding:14px 0;border-bottom:1px solid var(--line)}
+.included{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin:0;padding:0;list-style:none}
+.included li{background:var(--white);border:1px solid var(--line);border-top:3px solid var(--pink);padding:24px;display:flex;flex-direction:column;gap:8px}
+.included .num{font-size:11px;font-weight:600;letter-spacing:2px;color:var(--ink)}
+.included p{font-size:15px}
+@media (max-width:720px){.included{grid-template-columns:1fr}}
+.price-block{background:linear-gradient(180deg,var(--blush),var(--blush-deep));padding:40px;display:flex;flex-direction:column;gap:18px;align-items:flex-start}
+.price-block .price{font-family:var(--display);font-size:clamp(28px,3.4vw,40px);font-weight:600;line-height:1.15;color:var(--ink)}
+.price-block p{max-width:38em}
+@media (max-width:560px){.price-block{padding:28px 22px}}
+.details{display:grid;grid-template-columns:auto 1fr;gap:6px 20px;margin:0;font-size:14px}
+.details dt{color:var(--muted)}
+.details dd{margin:0;color:var(--ink)}
+.parts{margin:0;padding:0;list-style:none;display:flex;flex-direction:column;border-top:1px solid var(--line);max-width:860px}
+.parts li{display:flex;flex-wrap:wrap;gap:8px 28px;padding:28px 0;border-bottom:1px solid var(--line)}
+.parts .num{flex:0 0 56px;font-family:var(--display);font-size:36px;line-height:1;color:var(--gold-text);font-weight:600}
+.parts .part-copy{flex:1 1 320px;min-width:0;display:flex;flex-direction:column;gap:10px}
+.defined{background:var(--blush);border-left:2px solid var(--pink);padding:16px 20px;font-size:15px}
+.defined dfn{font-style:normal;font-weight:600;color:var(--ink)}
+.timeline{margin:0;padding:0;list-style:none;border-top:1px solid var(--line);max-width:640px}
+.timeline li{display:grid;grid-template-columns:110px 1fr;gap:16px;padding:12px 0;border-bottom:1px solid var(--line);font-size:15px}
+.timeline b{font-family:var(--display);font-size:21px;font-weight:600;color:var(--ink)}
+.talks{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px;margin:0;padding:0;list-style:none}
+.talks li{background:var(--white);border:1px solid var(--line);border-top:3px solid var(--pink);padding:24px;display:flex;flex-direction:column;gap:8px}
+.speaking-page{display:flex;flex-wrap:wrap;gap:40px 64px;align-items:flex-start}
+.speaking-page-copy{flex:1 1 380px;display:flex;flex-direction:column;gap:18px;max-width:34em}
+.speaking-page-copy p a{color:var(--ink);text-underline-offset:4px}
+.review{color:var(--rose);font-weight:600}

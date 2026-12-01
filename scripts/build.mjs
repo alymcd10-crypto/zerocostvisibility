@@ -22,11 +22,20 @@ const live = offersLive(process.env.OFFERS_LIVE);
 const LIVE_ONLY = ["book.html", "assets/img/liz-speaking.jpg"];
 const PRIVATE_ONLY = ["contact.html", "404.html"];
 
+// Draft pages under review (the strategy pages). They are built into Deploy Previews and
+// branch deploys only, never into a production deploy, so the live site cannot serve them
+// by direct URL until they are approved. Netlify sets CONTEXT on every build. Each page
+// carries noindex and nothing on the site links to them. To launch them, remove them from
+// this list, take noindex off, and add them to the sitemap and navigation.
+const DRAFT_ONLY = ["strategy-session.html", "system.html", "about.html", "speaking.html", "assets/strategy-pages.css"];
+const drafts = process.env.CONTEXT !== "production";
+
 const src = join(root, "site");
 const out = join(root, "dist");
 await rm(out, { recursive: true, force: true });
 await cp(src, out, { recursive: true });
 for (const f of live ? PRIVATE_ONLY : LIVE_ONLY) await rm(join(out, f), { force: true });
+if (!drafts) for (const f of DRAFT_ONLY) await rm(join(out, f), { force: true });
 
 let files = 0;
 async function fill(dir) {
@@ -49,12 +58,14 @@ async function fill(dir) {
   }
 }
 await fill(out);
-console.log(`Built dist/ for ${siteUrl} (${files} files filled in), offers ${live ? "LIVE" : "hidden (private mode)"}`);
+console.log(`Built dist/ for ${siteUrl} (${files} files filled in), offers ${live ? "LIVE" : "hidden (private mode)"}, draft pages ${drafts ? "included" : "left out (production)"}`);
 
 // Private mode must never ship an offer word that isn't on the reviewed list in
 // scripts/scan-private.mjs. A stray one fails the build, so the deploy never goes out.
 if (!live) {
-  const { unexplained } = await scanPrivate(out);
+  // Draft pages describe the offer on purpose. They only exist outside production (see
+  // DRAFT_ONLY above), so the check skips them there and covers every other file as before.
+  const { unexplained } = await scanPrivate(out, drafts ? DRAFT_ONLY : []);
   if (unexplained.length) {
     for (const h of unexplained) console.error(`  ${h.file}:${h.line}  "${h.word}"  ${h.snippet}`);
     throw new Error(`Private mode: ${unexplained.length} offer word(s) in dist/ (listed above). Remove them, or explain them in scripts/scan-private.mjs.`);
