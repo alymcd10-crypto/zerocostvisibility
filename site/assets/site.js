@@ -29,8 +29,27 @@
     gtm.src = 'https://www.googletagmanager.com/gtm.js?id=' + encodeURIComponent(CONFIG.gtmId);
     document.head.appendChild(gtm);
   }
+  // Meta Pixel: Meta's standard base code, loaded next to GA4. Sends PageView on every page.
+  if (CONFIG.metaPixelId && isLive && !window.fbq) {
+    (function (f, b, e, v, n, t, s) {
+      if (f.fbq) return; n = f.fbq = function () { n.callMethod ? n.callMethod.apply(n, arguments) : n.queue.push(arguments); };
+      if (!f._fbq) f._fbq = n; n.push = n; n.loaded = !0; n.version = '2.0'; n.queue = [];
+      t = b.createElement(e); t.async = !0; t.src = v;
+      s = b.getElementsByTagName(e)[0]; s.parentNode.insertBefore(t, s);
+    })(window, document, 'script', 'https://connect.facebook.net/en_US/fbevents.js');
+    window.fbq('init', String(CONFIG.metaPixelId));
+    window.fbq('track', 'PageView');
+  }
+  // Site events that also go to Meta: generate_lead (any form sent) becomes the standard Lead
+  // event; toolkit_unlock goes as the custom event ToolkitUnlock.
+  function trackMeta(name, data) {
+    if (typeof window.fbq !== 'function' || !CONFIG.metaPixelId || !isLive) return;
+    if (name === 'generate_lead') window.fbq('track', 'Lead', { content_category: (data && data.form) || '' });
+    else if (name === 'toolkit_unlock') window.fbq('trackCustom', 'ToolkitUnlock', data || {});
+  }
   function track(name, data) {
     try { window.gtag('event', name, data || {}); } catch (e) {}
+    try { trackMeta(name, data); } catch (e) {}
     // Same event in the form Tag Manager "Custom Event" triggers listen for. gtag.js ignores it,
     // so GA4 does not count it twice.
     try {

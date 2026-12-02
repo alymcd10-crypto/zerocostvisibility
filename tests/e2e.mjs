@@ -23,6 +23,7 @@ await ctx.addInitScript(() => { window.__SITE_LIVE__ = true; });
 // Cal.com's real script can't load in a test; an empty stand-in lets the page queue its commands.
 await ctx.route('https://app.cal.com/**', (r) => r.fulfill({ contentType: 'text/javascript', body: '' }));
 const gaRequests = [];
+await ctx.route('https://connect.facebook.net/**', (r) => r.fulfill({ contentType: 'text/javascript', body: '' }));
 await ctx.route('https://www.googletagmanager.com/**', (r) => { gaRequests.push(r.request().url()); return r.fulfill({ contentType: 'text/javascript', body: '' }); });
 await ctx.grantPermissions(['clipboard-read', 'clipboard-write'], { origin: BASE });
 const page = await ctx.newPage();

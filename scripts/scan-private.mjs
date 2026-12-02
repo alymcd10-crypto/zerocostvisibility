@@ -33,10 +33,11 @@ async function* walk(dir) {
   }
 }
 
-export async function scanPrivate(dir) {
+export async function scanPrivate(dir, skip = []) {
   const hits = [];
   for await (const path of walk(dir)) {
     const file = relative(dir, path);
+    if (skip.includes(file)) continue;
     const isText = TEXT.has(extname(path).toLowerCase());
     const buf = await readFile(path);
     const lines = isText ? buf.toString("utf8").split("\n") : [buf.toString("latin1")];

@@ -6,6 +6,9 @@ window.SITE_CONFIG = {
   // Google Tag Manager container ID, from tagmanager.google.com. Looks like 'GTM-ABC1234'.
   // Loads next to GA4 above when set. Empty: no container is loaded.
   gtmId: '',
+  // Meta (Facebook) Pixel ID, from Meta Events Manager > Data sources. A long number like
+  // '1234567890123456'. Leave empty to turn the pixel off.
+  metaPixelId: '1453895878142444',
 /*{{#live}}*/
   // How the Book page takes bookings:
   //   'built-in'  the site's own calendar (Liz gets an email per request, confirms by hand)
