@@ -345,7 +345,9 @@ button.cal-day[aria-pressed="true"]{background:var(--navy);color:var(--paper)}
 .mentor-copy{display:flex;flex-direction:column;gap:18px;max-width:33em}
 .mentor-copy h2{font-size:clamp(40px,4.6vw,62px);line-height:1.02;margin-bottom:6px}
 .mentor-lead{font-family:var(--display);font-size:clamp(23px,2.1vw,28px);line-height:1.35;color:var(--ink)}
-@media (max-width:860px){.section.mentor{padding-block:56px}.mentor-grid{grid-template-columns:1fr;gap:44px}.mentor-photo{max-width:420px;margin-right:22px}}
+/* Phones and small tablets: the photo runs the full column width with no offset frame,
+   which read as a misprinted box at this size. A thin gold rule under the photo stands in for it. */
+@media (max-width:860px){.section.mentor{padding-block:56px}.mentor-grid{grid-template-columns:1fr;gap:36px}.mentor-photo{max-width:none}.mentor-frame::before{display:none}.mentor-photo img{aspect-ratio:1/1;object-position:50% 50%}.mentor-photo figcaption{margin-top:18px;padding-top:16px;border-top:1px solid var(--gold)}}
 /* Home: the two presenters under the RD Training copy */
 .presenters{margin:6px 0 0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 28px;border-top:1px solid var(--line)}
 .presenters div{padding:16px 0;border-bottom:1px solid var(--line)}
@@ -365,7 +367,7 @@ button.cal-day[aria-pressed="true"]{background:var(--navy);color:var(--paper)}
 .story-copy{display:flex;flex-direction:column;gap:20px;max-width:34em;padding-top:8px}
 .story-lead{font-family:var(--display);font-size:clamp(23px,2.1vw,28px);line-height:1.35;color:var(--ink)}
 .story-beat{font-family:var(--display);font-size:clamp(34px,3.4vw,46px);line-height:1;font-weight:600;color:var(--ink);padding-left:20px;border-left:2px solid var(--gold)}
-@media (max-width:860px){.story{padding-block:44px 56px}.story-grid{grid-template-columns:1fr;gap:32px}.story-photo{position:static;max-width:420px}}
+@media (max-width:860px){.story{padding-block:44px 56px}.story-grid{grid-template-columns:1fr;gap:32px}.story-photo{position:static;max-width:none}.story-photo img{aspect-ratio:1/1;object-position:50% 8%}}
 
 /* Team page: Leslie */
 .profile{background:var(--navy);color:var(--navy-text)}
@@ -393,7 +395,7 @@ button.cal-day[aria-pressed="true"]{background:var(--navy);color:var(--paper)}
 .text-link.on-dark:hover{color:var(--gold-light)}
 .profile-source{font-size:12px;color:var(--navy-text);opacity:.85}
 .profile :focus-visible{outline-color:var(--gold-light)}
-@media (max-width:860px){.profile-grid{grid-template-columns:1fr;gap:44px;padding-block:64px 56px}.profile-photo{max-width:420px;margin-left:20px}.profile-honors{grid-template-columns:1fr}}
+@media (max-width:860px){.profile-grid{grid-template-columns:1fr;gap:36px;padding-block:56px}.profile-photo{max-width:none}.profile-photo::before{display:none}.profile-photo img{aspect-ratio:1/1;object-position:50% 50%}.profile-honors{grid-template-columns:1fr}}
 @media (max-width:520px){.profile-stats{grid-template-columns:1fr}.profile-stats div,.profile-stats div + div{padding:16px 0;border-left:0}.profile-stats div + div{border-top:1px solid rgba(228,221,209,.28)}}
 
 /* Team page: the team, and the note to fellow agents */
