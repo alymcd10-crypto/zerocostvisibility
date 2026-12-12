@@ -28,6 +28,13 @@ Only the exact word `true` (any capitals) turns the offers on, so a typo or a mi
 - Every private build is searched for offer words (`scripts/scan-private.mjs`) and fails if one turns up that isn't on the reviewed list in that file, so a deploy with a stray price never goes out. `npm run scan:private` lists every hit and why it is allowed.
 - In the files under `site/`, text between `{{#live}}` and `{{/live}}` is built only for the full site, and text between `{{#private}}` and `{{/private}}` only in private mode. `site/book.html` is left out of private builds; `site/contact.html` and `site/404.html` are left out of the full site.
 
+## ATTENDEE_INQUIRY: the attendee-only note to Liz
+At the bottom of the locked toolkit there is a short form, "Want help applying this to your business?". It is separate from `OFFERS_LIVE` and is never part of a public page: the toolkit file is only sent to visitors who entered the attendee code, and the address the form posts to (`/api/attendee-interest`, `netlify/functions/attendee-interest.ts`) checks the same attendee cookie on the server.
+
+- It is **on by default**, in private mode only. To switch it off, set `ATTENDEE_INQUIRY` to `off` in Netlify (all scopes) and redeploy.
+- Notes arrive in Netlify under Forms > `attendee-strategy-interest`, apart from the public `contact` form. **Add an email notification for that form** the same way as for `contact`.
+- No rate, calendar or payment is attached to it.
+
 ## Pages
 | URL | What it is |
 |---|---|

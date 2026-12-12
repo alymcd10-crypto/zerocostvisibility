@@ -15,6 +15,8 @@ export const WORDS = [
 
 // Hits that are fine, each with the reason. `near` must appear within 80 characters of the hit.
 export const ALLOWED = [
+  { file: "toolkit/index.html", word: "session", near: "one-on-one strategy sessions for attendees",
+    reason: "The attendee-only note to Liz at the bottom of the locked toolkit. The server sends this file only to visitors who entered the attendee code; tests/e2e-private.mjs checks it never reaches anyone else. No rate, calendar or payment is attached." },
   { file: "robots.txt", word: "/book", near: "Disallow: /book",
     reason: "Tells search engines not to list /book. Asked for; it names the address only, and /book redirects to /contact." },
   { file: "index.html", word: "speaking", near: 'data-track="partner_cta" data-track-location="speaking"',

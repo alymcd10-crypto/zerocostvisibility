@@ -29,7 +29,9 @@
       <span class="brand-tag">Visibility strategy for agents</span>
     </a>
     <nav class="nav" aria-label="Main">
-      <a class="access" href="/toolkit/" aria-current="page"><svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="11" width="16" height="10" rx="2"></rect><path d="M8 11V7a4 4 0 0 1 8 0v4"></path></svg> Attendee toolkit</a>
+      <a class="nav-home" href="/">Home</a>
+      <a href="/my-team" data-track="team_nav_click" data-track-location="nav">My Team &amp; Mentor</a>
+      <a class="access" href="/toolkit/" aria-current="page"><svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="11" width="16" height="10" rx="2"></rect><path d="M8 11V7a4 4 0 0 1 8 0v4"></path></svg> Attendee Toolkit</a>
       <a href="{{#live}}/book#contact{{/live}}{{#private}}/contact{{/private}}" data-track="contact_cta" data-track-location="nav">Contact</a>{{#live}}
       <a class="nav-cta" href="/book" data-track="book_cta" data-track-location="header">Book a session</a>{{/live}}
     </nav>
@@ -362,6 +364,40 @@ Give me two versions: one under 1,000 characters for the MLS remarks field (I wi
       <li><span class="when">0 to 15</span><h3>Start with reviews</h3><p>Build the review habit first. Everything else builds on it.</p></li>
     </ol>
   </section>
+
+{{#private}}{{#pilot}}  <section class="tk-ask" id="ask-liz" aria-labelledby="ask-title">
+    <div class="tk-ask-copy">
+      <h2 id="ask-title">Want help applying this to <em>your</em> business?</h2>
+      <p>One of the questions I get most often after these events is whether I'll sit down with an agent and walk through their individual business.</p>
+      <p>I'm opening a small number of one-on-one strategy sessions for attendees who would like to do exactly that.</p>
+      <p>If you're interested, I'd love to hear a little about your business and where you're hoping to grow.</p>
+    </div>
+    <form id="note-form" class="tk-ask-form" name="attendee-strategy-interest" method="POST" action="/toolkit/" data-netlify="true" netlify-honeypot="company-website" data-endpoint="/api/attendee-interest" data-track-success="attendee_strategy_inquiry_success">
+      <input type="hidden" name="form-name" value="attendee-strategy-interest">
+      <p class="sr-only"><label for="q-hp">Leave this empty</label><input id="q-hp" name="company-website" tabindex="-1" autocomplete="off"></p>
+      <label class="field" for="q-name">Name<input id="q-name" name="name" type="text" autocomplete="name" required maxlength="120"></label>
+      <label class="field" for="q-email">Email<input id="q-email" name="email" type="email" autocomplete="email" required maxlength="200"></label>
+      <label class="field" for="q-brokerage">Brokerage<input id="q-brokerage" name="brokerage" type="text" autocomplete="organization" maxlength="200"></label>
+      <label class="field" for="q-market">Market<input id="q-market" name="market" type="text" placeholder="Towns or area you serve" maxlength="200"></label>
+      <label class="field full" for="q-help">What would you like help with?<textarea id="q-help" name="help" rows="4" required maxlength="3000"></textarea></label>
+      <div class="full"><button class="btn" type="submit" data-track="attendee_strategy_interest_click" data-track-location="toolkit">Ask Liz about working together <span aria-hidden="true">→</span></button></div>
+      <p class="form-note full">This goes to Liz only. She replies herself.</p>
+    </form>
+    <p id="note-form-status" class="success" role="status" hidden></p>
+  </section>
+{{/pilot}}{{/private}}
+  <aside class="tk-team" aria-labelledby="tk-team-title">
+    <img src="/assets/img/lmt-team.jpg" alt="The Leslie McDonnell Team" width="650" height="650" loading="lazy">
+    <div class="tk-team-copy">
+      <p class="eyebrow" id="tk-team-title">Your Chicagoland real estate connection</p>
+      <p>I'm proud to be part of The Leslie McDonnell Team, serving Chicago's northern suburbs since 1985.</p>
+      <p class="tk-team-links">
+        <a href="https://www.listingsbyleslie.com/about-leslie" rel="noopener" target="_blank" data-track="mentor_profile_click" data-track-location="toolkit">Meet Leslie</a>
+        <a href="https://www.listingsbyleslie.com/staff.php" rel="noopener" target="_blank" data-track="team_directory_click" data-track-location="toolkit">Meet the Team</a>
+        <a href="https://www.listingsbyleslie.com/lake-county-real-estate-info" rel="noopener" target="_blank" data-track="team_website_click" data-track-location="toolkit">Explore Our Market</a>
+      </p>
+    </div>
+  </aside>
 {{#live}}
   <div class="tk-cta">
     <a class="cta-band" href="/book" data-track="book_cta" data-track-location="toolkit">

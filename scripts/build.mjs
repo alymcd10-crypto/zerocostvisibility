@@ -9,7 +9,7 @@
 // the files, never hidden with CSS, so it doesn't reach visitors at all.
 import { cp, readFile, readdir, rm, writeFile } from "node:fs/promises";
 import { extname, join } from "node:path";
-import { offersLive } from "../netlify/lib/offers-mode.mjs";
+import { attendeeInquiryOn, offersLive } from "../netlify/lib/offers-mode.mjs";
 import { applyMode } from "./markers.mjs";
 import { scanPrivate } from "./scan-private.mjs";
 
@@ -17,6 +17,8 @@ const root = new URL("..", import.meta.url).pathname;
 const { siteUrl } = JSON.parse(await readFile(join(root, "site.config.json"), "utf8"));
 if (!/^https:\/\/[^/]+$/.test(siteUrl)) throw new Error(`siteUrl must look like https://example.com (no trailing slash), got ${siteUrl}`);
 const live = offersLive(process.env.OFFERS_LIVE);
+// The attendee-only inquiry form lives inside the locked toolkit, in private mode only.
+const pilot = !live && attendeeInquiryOn(process.env.ATTENDEE_INQUIRY);
 
 // Whole files that belong to one mode only (paths inside site/).
 const LIVE_ONLY = ["book.html", "assets/img/liz-speaking.jpg"];
@@ -46,7 +48,7 @@ async function fill(dir) {
       const text = await readFile(path, "utf8");
       let next;
       try {
-        next = applyMode(text, live).replaceAll("{{SITE_URL}}", siteUrl);
+        next = applyMode(text, live, { pilot }).replaceAll("{{SITE_URL}}", siteUrl);
       } catch (err) {
         throw new Error(`${path.slice(out.length + 1)}: ${err.message}`);
       }

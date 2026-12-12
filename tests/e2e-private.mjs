@@ -68,10 +68,10 @@ await step('POST /api/bookings returns 404 and holds no time', async () => {
 });
 
 // ---- 2. Sitemap and robots.txt
-await step('sitemap lists only / and /contact', async () => {
+await step('sitemap lists only /, /my-team and /contact', async () => {
   const xml = await (await get('/sitemap.xml')).text();
   const locs = [...xml.matchAll(/<loc>([^<]*)<\/loc>/g)].map((m) => m[1]);
-  assert.deepEqual(locs, [`${siteUrl}/`, `${siteUrl}/contact`]);
+  assert.deepEqual(locs, [`${siteUrl}/`, `${siteUrl}/my-team`, `${siteUrl}/contact`]);
 });
 await step('robots.txt keeps its rules and adds Disallow: /book', async () => {
   const lines = (await (await get('/robots.txt')).text()).split('\n').map((l) => l.trim()).filter(Boolean);
@@ -106,6 +106,53 @@ await step('toolkit unlocks with the attendee code', async () => {
   await page.locator('#tpl-review').waitFor({ state: 'attached' });
   assert.equal((await state()).access.at(-1).email, 'agent@example.com');
 });
+// ---- 3b. The attendee-only note to Liz: inside the locked toolkit and nowhere else
+const PILOT_WORDS = ['strategy session', 'working together', 'ask-liz', 'attendee-interest', 'attendee-strategy-interest'];
+await step('attendee-only note: nothing about it reaches a visitor without the code', async () => {
+  const anon = await browser.newContext();
+  for (const path of ['/', '/my-team', '/contact', '/thanks', '/attendee/', '/toolkit/', '/sitemap.xml', '/robots.txt', '/assets/site.js', '/assets/config.js', '/assets/site.css']) {
+    const text = (await (await anon.request.get(BASE + path)).text()).toLowerCase();
+    for (const w of PILOT_WORDS) assert.ok(!text.includes(w), `${path} mentions "${w}" without the attendee cookie`);
+  }
+  const r = await anon.request.post(`${BASE}/api/attendee-interest`, { data: { name: 'No Cookie', email: 'x@example.com', help: 'hello' } });
+  assert.equal(r.status(), 401, 'the server refuses a note without the attendee cookie');
+  assert.ok(!(await state()).forms.some((f) => f['form-name'] === 'attendee-strategy-interest'), 'nothing was recorded');
+  await anon.close();
+});
+await step('attendee-only note: an attendee can send it, under its own form name, and nothing personal goes to analytics', async () => {
+  await page.goto(`${BASE}/toolkit/`);
+  const form = page.locator('#note-form');
+  await form.scrollIntoViewIfNeeded();
+  assert.ok(await form.isVisible(), 'the form shows in the unlocked toolkit');
+  assert.equal(await page.locator('#ask-title').innerText(), 'Want help applying this to your business?');
+  await page.click('#note-form button[type=submit]');
+  assert.ok(await form.isVisible(), 'empty form is not sent');
+  await page.fill('#q-name', 'Pat Attendee');
+  await page.fill('#q-email', 'pat@example.com');
+  await page.fill('#q-brokerage', 'Example Realty');
+  await page.fill('#q-market', 'Springfield');
+  await page.fill('#q-help', 'Reviews and past clients.');
+  await page.click('#note-form button[type=submit]');
+  await page.locator('#note-form-status').waitFor({ state: 'visible' });
+  assert.match(await page.locator('#note-form-status').innerText(), /on its way to Liz/);
+  const sent = (await state()).forms.filter((f) => f['form-name'] === 'attendee-strategy-interest');
+  assert.equal(sent.length, 1);
+  assert.deepEqual([sent[0].name, sent[0].email, sent[0].brokerage, sent[0].market], ['Pat Attendee', 'pat@example.com', 'Example Realty', 'Springfield']);
+  const events = await page.evaluate(() => (window.dataLayer || []).map((a) => Array.from(a)).filter((a) => a[0] === 'event'));
+  assert.ok(events.some((e) => e[1] === 'attendee_strategy_interest_click'), 'click event');
+  assert.ok(events.some((e) => e[1] === 'attendee_strategy_inquiry_success'), 'success event');
+  const blob = JSON.stringify(events);
+  for (const personal of ['Pat Attendee', 'pat@example.com', 'Example Realty', 'Springfield', 'Reviews and past clients']) assert.ok(!blob.includes(personal), `"${personal}" went to analytics`);
+});
+await step('unlocked toolkit: team note links to the team site and stays below the tools', async () => {
+  await page.goto(`${BASE}/toolkit/`);
+  const hrefs = await page.$$eval('.tk-team a', (as) => as.map((a) => [a.textContent.trim(), a.getAttribute('href'), a.getAttribute('rel')]));
+  assert.deepEqual(hrefs.map((h) => h[0]), ['Meet Leslie', 'Meet the Team', 'Explore Our Market']);
+  for (const [, href, rel] of hrefs) { assert.match(href, /^https:\/\/www\.listingsbyleslie\.com\//); assert.match(rel, /noopener/); }
+  const order = await page.evaluate(() => document.querySelector('#score').compareDocumentPosition(document.querySelector('.tk-team')) & Node.DOCUMENT_POSITION_FOLLOWING);
+  assert.ok(order, 'the team note comes after the last toolkit section');
+});
+
 await step('unlocked toolkit has no /book link', async () => {
   const r = await ctx.request.get(`${BASE}/toolkit/`);
   const html = await r.text();
@@ -118,18 +165,18 @@ await step('unlocked toolkit has no /book link', async () => {
 
 // ---- 4. Every page: nav, JSON-LD, internal links
 // /toolkit/ is the unlocked toolkit from here on (the cookie is set); /attendee/ is the code page.
-const pages = ['/', '/contact', '/thanks', '/attendee/', '/toolkit/', MADE_UP];
+const pages = ['/', '/my-team', '/contact', '/thanks', '/attendee/', '/toolkit/', MADE_UP];
 const linkProblems = [];
 const checked = new Map();
 let linkCount = 0;
 for (const p of pages) {
   await page.goto(BASE + p);
-  await step(`${p}: nav is only "Attendee toolkit" and "Contact"`, async () => {
+  await step(`${p}: nav is only Home, My Team & Mentor, Attendee Toolkit and Contact`, async () => {
     // The site menu. (The unlocked toolkit also has its own row of section tabs, all #anchors,
     // which the link check below covers.)
     const navs = await page.$$eval('.site-header nav, nav[aria-label="Main"]', (ns) => ns.map((n) => Array.from(n.querySelectorAll('a')).map((a) => [a.textContent.trim(), a.getAttribute('href')])));
     assert.equal(navs.length, 1, 'page has one site menu');
-    for (const links of navs) assert.deepEqual(links, [['Attendee toolkit', '/toolkit/'], ['Contact', '/contact']]);
+    for (const links of navs) assert.deepEqual(links, [['Home', '/'], ['My Team & Mentor', '/my-team'], ['Attendee Toolkit', '/toolkit/'], ['Contact', '/contact']]);
   });
   await step(`${p}: JSON-LD has no Offer, Service or price`, async () => {
     const blocks = await page.$$eval('script[type="application/ld+json"]', (s) => s.map((x) => x.textContent));
