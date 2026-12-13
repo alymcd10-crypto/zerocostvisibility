@@ -333,27 +333,11 @@ button.cal-day[aria-pressed="true"]{background:var(--navy);color:var(--paper)}
 /* ---- Mentor and team ---------------------------------------------------- */
 .signature{font-family:var(--display);font-style:italic;font-weight:600;font-size:38px;line-height:1;color:var(--gold-text);padding-top:4px}
 /* Home: "Someone believed in me first" */
-.mentor{background:var(--cream)}
-.section.mentor{padding-block:96px}
-.mentor-grid{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:72px;align-items:center}
-.mentor-photo{margin:0;max-width:460px}
-.mentor-frame{position:relative}
-.mentor-frame::before{content:"";position:absolute;inset:22px -22px -22px 22px;border:1px solid var(--gold);z-index:0}
-.mentor-photo img{position:relative;z-index:1;width:100%;height:auto;aspect-ratio:4/5;object-fit:cover;object-position:50% 18%}
-.mentor-photo figcaption{margin-top:44px;font-size:12px;font-weight:600;letter-spacing:2.5px;text-transform:uppercase;color:var(--ink);display:flex;flex-direction:column;gap:4px}
-.mentor-photo figcaption span{font-weight:400;letter-spacing:.2px;text-transform:none;font-size:14px;color:var(--muted)}
-.mentor-copy{display:flex;flex-direction:column;gap:18px;max-width:33em}
-.mentor-copy h2{font-size:clamp(40px,4.6vw,62px);line-height:1.02;margin-bottom:6px}
-.mentor-lead{font-family:var(--display);font-size:clamp(23px,2.1vw,28px);line-height:1.35;color:var(--ink)}
-/* Phones and small tablets: the photo runs the full column width with no offset frame,
-   which read as a misprinted box at this size. A thin gold rule under the photo stands in for it. */
-@media (max-width:860px){.section.mentor{padding-block:56px}.mentor-grid{grid-template-columns:1fr;gap:36px}.mentor-photo{max-width:none}.mentor-frame::before{display:none}.mentor-photo img{aspect-ratio:1/1;object-position:50% 50%}.mentor-photo figcaption{margin-top:18px;padding-top:16px;border-top:1px solid var(--gold)}}
-/* Home: the two presenters under the RD Training copy */
-.presenters{margin:6px 0 0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 28px;border-top:1px solid var(--line)}
-.presenters div{padding:16px 0;border-bottom:1px solid var(--line)}
-.presenters dt{font-family:var(--display);font-size:23px;font-weight:600;line-height:1.2;color:var(--ink)}
-.presenters dd{margin:4px 0 0;font-size:14px;color:var(--muted)}
-@media (max-width:520px){.presenters{grid-template-columns:1fr}}
+.mentor-note{background:var(--cream);border-block:1px solid var(--line);padding-block:28px}
+.mentor-note-row{display:flex;align-items:center;justify-content:space-between;gap:16px 40px;flex-wrap:wrap}
+.mentor-note p{font-family:var(--display);font-size:clamp(21px,2vw,25px);line-height:1.35;color:var(--ink);max-width:34em}
+.mentor-note .eyebrow{display:block;margin-bottom:6px}
+.mentor-note .text-link{display:inline-block;padding-block:12px;white-space:nowrap}
 .event-note{font-size:14px;color:var(--muted);padding-top:4px}
 
 /* Team page: the story */
@@ -428,8 +412,8 @@ button.cal-day[aria-pressed="true"]{background:var(--navy);color:var(--paper)}
 .tk-team-links a{text-underline-offset:4px;display:inline-block;padding-block:12px}
 /* Small tablets: the portrait sits beside the copy at a modest size instead of filling the screen */
 @media (min-width:620px) and (max-width:860px){
-  .mentor-grid,.profile-grid,.story-grid{grid-template-columns:minmax(0,2fr) minmax(0,3fr);gap:32px 36px;align-items:start}
-  .mentor-photo img,.profile-photo img,.story-photo img{aspect-ratio:4/5;object-position:50% 16%}
+  .profile-grid,.story-grid{grid-template-columns:minmax(0,2fr) minmax(0,3fr);gap:32px 36px;align-items:start}
+  .profile-photo img,.story-photo img{aspect-ratio:4/5;object-position:50% 16%}
   .profile-stats{grid-template-columns:1fr}.profile-stats div,.profile-stats div + div{padding:14px 0;border-left:0}.profile-stats div + div{border-top:1px solid rgba(228,221,209,.28)}
   .team-grid{grid-template-columns:minmax(0,3fr) minmax(0,2fr);gap:36px}.team-photo{order:0;justify-self:center;margin-left:0;max-width:260px}
 }
