@@ -212,6 +212,20 @@
     }
   }
 
+  // ---- Event list: a talk shows as past from its data-past-from moment on -----
+  // No rebuild needed: the page checks the date on each visit. ?asof=2026-12-17 previews a date.
+  var asOf = /^\d{4}-\d{2}-\d{2}/.test(params.get('asof') || '') ? Date.parse(params.get('asof')) : Date.now();
+  document.querySelectorAll('.events').forEach(function (list) {
+    var dated = list.querySelectorAll('li[data-past-from]');
+    var upcoming = 0;
+    dated.forEach(function (li) {
+      if (!(asOf >= Date.parse(li.getAttribute('data-past-from')))) { upcoming++; return; }
+      li.classList.add('is-past');
+      li.querySelectorAll('[data-when]').forEach(function (el) { el.hidden = el.getAttribute('data-when') !== 'past'; });
+    });
+    if (dated.length && !upcoming && list.getAttribute('data-past-label')) list.setAttribute('aria-label', list.getAttribute('data-past-label'));
+  });
+
   // ---- Events for sections seen on screen: <div data-track-view="event_name"> ----
   // Fires once per page view/*{{#live}}*/, e.g. view_setup_pricing on /setup/*{{/live}}*/.
   var viewed = document.querySelectorAll('[data-track-view]');
