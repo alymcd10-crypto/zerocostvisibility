@@ -118,7 +118,7 @@ await step('unlocked toolkit has no /book link', async () => {
 
 // ---- 4. Every page: nav, JSON-LD, internal links
 // /toolkit/ is the unlocked toolkit from here on (the cookie is set); /attendee/ is the code page.
-const pages = ['/', '/contact', '/thanks', '/attendee/', '/toolkit/', MADE_UP];
+const pages = ['/', '/contact', '/privacy', '/thanks', '/attendee/', '/toolkit/', MADE_UP];
 const linkProblems = [];
 const checked = new Map();
 let linkCount = 0;

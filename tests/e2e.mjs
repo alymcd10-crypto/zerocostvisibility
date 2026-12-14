@@ -90,7 +90,7 @@ await step('REset closing-slide QR (/reset) and /rd open the toolkit with their 
 });
 
 // ---- 2. Every internal link resolves, and every #anchor exists on its target page
-const pages = ['/', '/book', '/thanks', '/attendee/', '/toolkit/'];
+const pages = ['/', '/book', '/privacy', '/thanks', '/attendee/', '/toolkit/'];
 const linkProblems = [];
 let linkCount = 0;
 for (const p of pages) {
