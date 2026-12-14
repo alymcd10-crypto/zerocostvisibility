@@ -49,6 +49,7 @@ export default async (req: Request) => {
 
 export const config: Config = {
   path: "/api/toolkit-access",
-  // A room full of phones on one conference Wi-Fi shares an IP, so keep this generous.
-  rateLimit: { windowLimit: 60, windowSize: 60, aggregateBy: ["ip", "domain"] },
+  // A room full of phones on one conference Wi-Fi shares an IP, so keep this generous:
+  // 300 a minute covers a full room entering the code at once (raised from 60 for REset).
+  rateLimit: { windowLimit: 300, windowSize: 60, aggregateBy: ["ip", "domain"] },
 };

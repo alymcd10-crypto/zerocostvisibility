@@ -46,7 +46,7 @@ At the bottom of the locked toolkit there is a short form, "Want help applying t
 | `/starpower` | Short link for the QR code printed on the closing slide (keep: the QR is already in the deck) |
 | `/rd` | Short link to say out loud or print in RD Training Systems materials |
 | `/reset` | Short link for the QR code on the closing slide at The REset Executive Training (tagged `utm_source=rd-training`, `utm_campaign=reset2026`) |
-| `/reviews` | Short link for the QR code on slide 14 (opens the review request) |
+| `/reviews` | Short link for the QR code on the review slide, slide 22 at REset (opens Step 02, the review request) |
 
 ## One-time setup in Netlify (about 20 minutes)
 1. **Connect the repo.** Project configuration > Build & deploy > Link repository > GitHub > `zerocostvisibility`. Set branch `main`. Leave the build settings alone: `netlify.toml` sets the build command (`node scripts/build.mjs`) and publish directory (`dist`).

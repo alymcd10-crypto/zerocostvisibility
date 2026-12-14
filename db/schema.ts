@@ -26,6 +26,6 @@ export const bookings = pgTable(
 export const toolkitAccess = pgTable("toolkit_access", {
   id: serial().primaryKey(),
   email: text().notNull(),
-  source: text().notNull().default(""), // utm_content from the QR code, e.g. "slide14"
+  source: text().notNull().default(""), // utm_content from the QR code, e.g. "slide22"
   createdAt: timestamp("created_at").defaultNow(),
 });
