@@ -194,7 +194,10 @@ p{margin:0}
 .tk-tabs a.is-current span{color:var(--pink)}
 .tk-tabs .tk-print{margin-left:auto;flex-shrink:0;min-height:40px;padding:0 16px;border:0;background:transparent;color:var(--ink);font:500 13px var(--sans);text-decoration:underline;text-underline-offset:4px;cursor:pointer}
 .tk-cta{padding-block:16px 72px}
-@media print{.site-header,.site-footer,.tk-tabs,.tk-cta,.copy-btn{display:none !important}.tk-table-wrap{overflow:visible}.tk-table{min-width:0}.tk-block,.score-cat{break-inside:avoid}.tk-section{padding-block:24px;break-inside:avoid-page}.tpl{break-inside:avoid}}
+.eyebrow.binder{font-size:10.5px;font-weight:500;letter-spacing:2px;color:var(--muted)}
+.tk-subhead{display:flex;flex-direction:column;gap:8px}
+.tk-close{font-size:15px;color:var(--ink);padding-top:20px;border-top:1px solid var(--line)}
+.tk-close a{color:inherit;text-underline-offset:3px}
 .tk-section > header{display:flex;flex-direction:column;gap:12px;max-width:720px}
 .tk-section > header p:not(.eyebrow){color:var(--body)}
 .gate-list{margin:0;padding:0;list-style:none;display:flex;flex-direction:column;border-top:1px solid var(--line);align-self:flex-start;flex:1 1 300px}
@@ -324,3 +327,33 @@ button.cal-day[aria-pressed="true"]{background:var(--navy);color:var(--paper)}
 .site-footer .fine{color:#B8B0A3}
 .site-footer a{color:var(--navy-text);text-underline-offset:3px;display:inline-block;padding-block:8px}
 .site-footer a:hover{color:var(--pink)}
+/* Printed toolkit: letter size, each step on its own page, nothing split across a page break */
+@page{size:letter;margin:.6in .55in}
+@media print{
+  .site-header,.site-footer,.skip-link,.tk-tabs,.tk-print,.tk-cta,.copy-btn{display:none !important}
+  body{font-size:13px}
+  .wrap{max-width:none;padding-inline:0}
+  .tk-intro{padding-block:0 14px}
+  .tk-section{display:block;padding-block:16px 0;border-top:0}
+  .tk-section > * + *,.tk-block > * + *{margin-top:14px}
+  .tk-block{display:block;padding-top:6px}
+  #step2,#step3{break-before:page;padding-top:0}
+  .tk-table-wrap{overflow:visible}
+  .tk-table{min-width:0;font-size:12px}
+  .tk-table th,.tk-table td{padding:6px 9px}
+  .tk-table tbody th span{font-size:11px;margin-top:0}
+  .tk-table tbody th{min-width:0}
+  .tpl,.review-card,.tk-table-wrap,.tk-table tr,.timeline li,.checklist li,.score-cat,.tk-subhead,.tk-close,.tk-section > header,.review-aside{break-inside:avoid}
+  h1,h2,.tk-intro,.tk-subhead,.tk-section > header,.review-aside,.tk-block > h3,.tk-block > .binder,.tk-block > p:not(.tk-note){break-after:avoid}
+  .tk-block > h3 + .binder{margin-top:6px}
+  .tk-block > p:has(+ .binder){break-after:auto}
+  .tk-block:has(#tpl-listing),.checklist,#calendar{break-inside:avoid}
+  .tk-block:has(#tpl-listing) .tpl-grid{grid-template-columns:1fr !important}
+  .tk-intro .lede{font-size:15px;max-width:none}
+  .tk-note,.tpl-best{break-before:avoid}
+  p{break-inside:avoid;orphans:3;widows:3}
+  .tpl-grid,.tpl-grid.four{grid-template-columns:repeat(2,minmax(0,1fr)) !important;gap:12px}
+  .tpl{padding:14px;gap:8px}
+  .review{display:block}.review-card{margin-top:14px;padding:18px}
+  .score-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+}
