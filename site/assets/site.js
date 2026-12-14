@@ -226,6 +226,47 @@
     viewed.forEach(function (el) { seen.observe(el); });
   }
 
+  // ---- Attendee form (inside the locked toolkit) ------------------------------
+  // The page gives the address to send to and the event to record; the server checks the
+  // attendee cookie before it accepts anything. No field values go to analytics.
+  var attendeeForm = document.getElementById('note-form');
+  if (attendeeForm) {
+    attendeeForm.addEventListener('submit', function (e) {
+      e.preventDefault();
+      var note = document.getElementById('note-form-status');
+      var send = attendeeForm.querySelector('button[type="submit"]');
+      var v = attendeeForm.elements;
+      var fail = function (message) {
+        send.disabled = false;
+        note.hidden = false;
+        note.textContent = message || ("Your note didn't send. Please try again, or email " + CONTACT_EMAIL + '.');
+      };
+      send.disabled = true;
+      note.hidden = true;
+      fetch(attendeeForm.getAttribute('data-endpoint'), {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        credentials: 'same-origin',
+        body: JSON.stringify({
+          name: v['name'].value, email: v['email'].value, brokerage: v['brokerage'].value,
+          market: v['market'].value, help: v['help'].value, 'company-website': v['company-website'].value
+        })
+      }).then(function (r) {
+        return r.json().catch(function () { return {}; }).then(function (data) {
+          if (!r.ok) return fail(data.error);
+          // The server could not pass the note on: send it from here so it is not lost.
+          var mail = data.notified === false ? submitToNetlify(attendeeForm).catch(function () {}) : Promise.resolve();
+          return mail.then(function () {
+            track(attendeeForm.getAttribute('data-track-success'), { location: 'toolkit' });
+            attendeeForm.hidden = true;
+            note.hidden = false;
+            note.textContent = 'Thank you. Your note is on its way to Liz, and she will reply herself.';
+          });
+        });
+      }).catch(function () { fail(); });
+    });
+  }
+
   // ---- Contact form ---------------------------------------------------------
   var contact = document.getElementById('contact-form');
   if (contact) {

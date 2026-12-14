@@ -10,7 +10,7 @@ import {
   DEFAULT_CODE, checkCode, codeMatches, cookieHeader, createToken, readCookie, signingSecret, verifyToken,
 } from "../netlify/lib/access-token.ts";
 import { BOOKING_RULES, bookableRange, slotError } from "../netlify/lib/booking-rules.ts";
-import { offersLive } from "../netlify/lib/offers-mode.mjs";
+import { attendeeInquiryOn, offersLive } from "../netlify/lib/offers-mode.mjs";
 
 // Serves the built site (npm run build) so {{SITE_URL}} is filled in as on Netlify.
 const ROOT = new URL("../dist/", import.meta.url).pathname;
@@ -74,6 +74,18 @@ createServer(async (req, res) => {
       return res.end();
     }
     if (p === "/setup" || p === "/setup.html" || p.startsWith("/setup/") || p === "/api/bookings") return notFound();
+  }
+
+  // As netlify/functions/attendee-interest.ts: attendee cookie required, private mode only
+  if (url.pathname === "/api/attendee-interest") {
+    if (LIVE || !attendeeInquiryOn(process.env.ATTENDEE_INQUIRY)) return notFound();
+    if (req.method !== "POST") return send(405, { error: "Method not allowed" });
+    if (!(await verifyToken(readCookie(req.headers.cookie ?? null), SECRET))) return send(401, { error: "Please open the toolkit with your attendee code first." });
+    const b = JSON.parse(body || "{}");
+    if (!b.name || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(b.email ?? "")) return send(400, { error: "Please add your name and a valid email." });
+    if (!b.help) return send(400, { error: "Please say a little about what you'd like help with." });
+    forms.push({ "form-name": "attendee-strategy-interest", name: b.name, email: b.email, brokerage: b.brokerage ?? "", market: b.market ?? "", help: b.help });
+    return send(200, { ok: true, notified: true });
   }
 
   if (url.pathname === "/api/bookings") {
