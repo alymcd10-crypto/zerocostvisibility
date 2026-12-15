@@ -228,6 +228,10 @@ p{margin:0}
 .review-aside ol{margin:0;padding-left:20px;display:flex;flex-direction:column;gap:8px}
 .review-card{flex:999 1 500px;min-width:0;background:var(--blush);border:1px solid var(--line);padding:28px;display:flex;flex-direction:column;gap:16px}
 .review-card .tpl-text{font-size:15.5px;line-height:1.7}
+.review-card .tpl-best{font-size:16px;line-height:1.6;color:var(--ink)}
+.tk-offer{background:var(--white);border-left:3px solid var(--pink);padding:24px;display:flex;flex-direction:column;gap:12px;align-items:flex-start;margin-top:8px}
+.tk-offer h3{font-size:28px;line-height:1.15}
+.tk-offer p{font-size:18px;line-height:1.55;color:var(--ink)}
 /* Toolkit worksheets: sub-blocks, tables, self-score */
 .tk-block{display:flex;flex-direction:column;gap:14px;padding-top:12px}
 .tk-block > h3,.tk-sub{font-size:24px}
@@ -426,7 +430,7 @@ button.cal-day[aria-pressed="true"]{background:var(--navy);color:var(--paper)}
 /* Printed toolkit: letter size, each step on its own page, nothing split across a page break */
 @page{size:letter;margin:.6in .55in}
 @media print{
-  .site-header,.site-footer,.skip-link,.tk-tabs,.tk-print,.tk-cta,.tk-ask,.tk-team,.copy-btn{display:none !important}
+  .site-header,.site-footer,.skip-link,.tk-tabs,.tk-print,.tk-cta,.tk-ask,.tk-offer,.tk-team,.copy-btn{display:none !important}
   body{font-size:13px}
   .wrap{max-width:none;padding-inline:0}
   .tk-intro{padding-block:0 14px}
