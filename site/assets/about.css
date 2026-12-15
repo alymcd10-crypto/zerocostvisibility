@@ -28,8 +28,8 @@
 /* 2. Biography */
 .al-bio{background:var(--cream);padding-block:104px}
 .al-bio-grid{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);gap:clamp(36px,6vw,96px);align-items:start}
-.al-bio-photo{aspect-ratio:1/1;position:sticky;top:96px}
-.al-bio-copy h2{margin-bottom:26px}
+.al-bio-head{position:sticky;top:96px}
+.al-bio-head h2{font-size:clamp(34px,4vw,54px);line-height:1.04}
 .al-bio-copy .text-link{margin-top:10px;font-weight:500}
 
 /* 3. Credibility */
@@ -119,8 +119,7 @@
   .al-hero-photo{margin-right:18px !important;max-width:460px}
   .al-bio,.al-cred,.al-stage,.al-faq{padding-block:72px}
   .al-method,.al-talks,.al-close{padding-block:80px}
-  .al-bio-photo,.al-talks-copy,.al-faq h2{position:static}
-  .al-bio-photo{max-width:480px}
+  .al-bio-head,.al-talks-copy,.al-faq h2{position:static}
   .al-cred-head h2{margin-bottom:22px}
   .al-stats{margin-top:48px}
   .al-areas{margin-top:56px}
