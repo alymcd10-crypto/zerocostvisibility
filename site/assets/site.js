@@ -151,7 +151,7 @@
           if (r.ok) {
             track('toolkit_unlock', { source: source });
             // Adds the attendee to Liz's Netlify form list; the unlock never waits on it.
-            submitToNetlify(gate, true).catch(function () {});
+            try { submitToNetlify(gate, true).catch(function () {}); } catch (e3) {}
             try { history.scrollRestoration = 'manual'; } catch (e2) {}
             if (location.pathname.indexOf('/toolkit') === 0) location.reload();
             else location.href = '/toolkit/';

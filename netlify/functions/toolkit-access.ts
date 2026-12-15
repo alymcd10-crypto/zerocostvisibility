@@ -35,7 +35,10 @@ export default async (req: Request, context: Context) => {
   }
 
   const token = await createToken(signingSecret(Netlify.env.get("TOOLKIT_SECRET"), code));
-  context.waitUntil(recordAccess(email, s("source").slice(0, 60)));
+  // The list write runs after the reply so the attendee never waits on it.
+  const saved = recordAccess(email, s("source").slice(0, 60));
+  if (typeof context?.waitUntil === "function") context.waitUntil(saved);
+  else await saved;
   return json({ ok: true }, 200, { "Set-Cookie": cookieHeader(token) });
 };
 
@@ -44,8 +47,8 @@ async function recordAccess(email: string, source: string) {
     const { db } = await import("../../db/index.js");
     const { toolkitAccess } = await import("../../db/schema.js");
     await db.insert(toolkitAccess).values({ email, source });
-  } catch {
-    console.error("toolkit_access insert failed");
+  } catch (err) {
+    console.error("toolkit_access insert failed", err);
   }
 }
 
