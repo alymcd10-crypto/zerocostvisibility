@@ -78,6 +78,12 @@
   to = "/toolkit/"
   status = 301
 
+# The About Me page moved from /my-team to its permanent address.
+[[redirects]]
+  from = "/my-team"
+  to = "/about-liz-turnbaugh-federman"
+  status = 301
+
 # Short links printed as QR codes in Liz's deck (UTM tags show which slide drove the scan)
 [[redirects]]
   from = "/starpower"
