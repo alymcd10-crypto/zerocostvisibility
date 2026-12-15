@@ -342,6 +342,8 @@ button.cal-day[aria-pressed="true"]{background:var(--navy);color:var(--paper)}
 .mentor-note .eyebrow{display:block;margin-bottom:6px}
 .mentor-note .text-link{display:inline-block;padding-block:12px;white-space:nowrap}
 .event-note{font-size:14px;color:var(--muted);padding-top:4px}
+.event-tag{font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.events li.is-past .event-date strong{color:var(--muted)}
 
 /* Team page: the story */
 .story{padding-block:80px 96px}

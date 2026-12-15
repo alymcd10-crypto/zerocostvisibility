@@ -31,10 +31,13 @@ const consoleErrors = [];
 page.on('pageerror', (e) => consoleErrors.push(`${page.url()}: ${e.message}`));
 page.on('console', (m) => { if (m.type() === 'error' && !/fonts\.g/.test(m.text()) && !/status of 40[13]/.test(m.text())) consoleErrors.push(`${page.url()}: ${m.text()}`); });
 
-// ---- 1. The toolkit is locked: QR link for slide 14 shows the code page at the same URL
-await step('slide 14 QR (/reviews) lands on the code page, toolkit HTML not sent', async () => {
+// ---- 1. The toolkit is locked: QR link for the review slide shows the code page at the same URL
+await step('review slide QR (/reviews) lands on the code page, toolkit HTML not sent', async () => {
+  const r = await ctx.request.get(`${BASE}/reviews`, { maxRedirects: 0 });
+  assert.equal(r.status(), 302);
+  assert.equal(r.headers().location, '/toolkit/?utm_source=rd-training&utm_medium=qr&utm_campaign=reset2026&utm_content=slide22#step2');
   await page.goto(`${BASE}/reviews`);
-  assert.match(page.url(), /\/toolkit\/\?utm_source=starpower.*utm_content=slide14#step3$/);
+  assert.match(page.url(), /\/toolkit\/\?utm_source=rd-training&utm_medium=qr&utm_campaign=reset2026&utm_content=slide22#step2$/);
   assert.equal(await page.locator('#gate-title').innerText(), 'Enter your attendee code');
   assert.ok(await page.locator('#gate-hint').isVisible(), 'deep-link hint visible');
   const html = await (await fetch(`http://localhost:${PORT}/toolkit/`)).text();
@@ -60,7 +63,7 @@ await step('the event code before its opening date says when the toolkit opens',
   assert.match(await page.locator('#gate-error').innerText(), /opens on December 15/);
 });
 
-await step('right code (lower case) unlocks and lands on the review request (now #step2)', async () => {
+await step('right code (lower case) unlocks and lands on the review request (#step2)', async () => {
   await page.fill('#gate-code', ' starpower ');
   await Promise.all([page.waitForURL(/#step2$/), page.waitForLoadState('load'), page.click('#gate-form button[type=submit]')]);
   await page.locator('#tpl-review').waitFor();
@@ -69,7 +72,7 @@ await step('right code (lower case) unlocks and lands on the review request (now
   assert.ok(top > -5 && top < 200, `#step2 top at ${top}`);
   const s = await state();
   assert.ok(s.forms.some((f) => f['form-name'] === 'toolkit-access' && f.email === 'agent@example.com'), 'Netlify form submitted');
-  assert.deepEqual(s.access.at(-1), { email: 'agent@example.com', source: 'slide14' });
+  assert.deepEqual(s.access.at(-1), { email: 'agent@example.com', source: 'slide22' });
 });
 
 await step('closing-slide QR (/starpower) opens the toolkit directly once unlocked', async () => {

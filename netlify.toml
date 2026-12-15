@@ -94,9 +94,10 @@
   to = "/toolkit/?utm_source=rd-training&utm_medium=qr&utm_campaign=reset2026&utm_content=closing-slide"
   status = 302
 
+# The review slide's QR code (slide 22 at REset). Opens Step 02, the review request.
 [[redirects]]
   from = "/reviews"
-  to = "/toolkit/?utm_source=starpower&utm_medium=qr&utm_campaign=starpower2026&utm_content=slide14#step3"
+  to = "/toolkit/?utm_source=rd-training&utm_medium=qr&utm_campaign=reset2026&utm_content=slide22#step2"
   status = 302
 
 [[headers]]

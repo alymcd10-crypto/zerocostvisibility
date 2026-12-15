@@ -112,11 +112,12 @@
         <a class="text-link" href="/book?topic=speaking#contact" data-track="contact_cta" data-track-location="speaking">Bring Liz to your event</a>{{/live}}
       </div>
     </div>
-    <!-- One <li> per event. Add new ones at the top; delete past ones. -->
-    <ul class="events" aria-label="Upcoming {{#live}}sessions{{/live}}{{#private}}trainings{{/private}}">
-      <li>
+    <!-- One <li> per event. Add new ones at the top. data-past-from is the first moment the
+         event counts as past: from then on site.js shows the data-when="past" wording by itself. -->
+    <ul class="events" aria-label="Upcoming {{#live}}sessions{{/live}}{{#private}}trainings{{/private}}" data-past-label="Recent {{#live}}sessions{{/live}}{{#private}}trainings{{/private}}">
+      <li data-past-from="2026-12-17T00:00:00-05:00">
         <span class="event-date"><strong>Dec 15–16</strong>2026</span>
-        <span class="event-copy"><b>The REset Executive Training</b>RD Training Systems · The Ritz-Carlton, Tysons Corner · McLean, VA · 9:00 AM to 4:30 PM both days<span class="event-note">Attendees leave with the code to Liz's toolkit.</span></span>
+        <span class="event-copy"><span class="event-tag" data-when="past" hidden>Past event</span><b>The REset Executive Training</b><span>RD Training Systems · The Ritz-Carlton, Tysons Corner · McLean, VA<span data-when="upcoming"> · 9:00 AM to 4:30 PM both days</span></span><span class="event-note" data-when="upcoming">Attendees leave with the code to Liz's toolkit.</span><span class="event-note" data-when="past" hidden>Attendees left with the code to Liz's toolkit.</span></span>
       </li>{{#live}}
       <li class="event-more">
         <span class="event-date"><strong>+</strong></span>
