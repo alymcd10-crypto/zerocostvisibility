@@ -68,10 +68,10 @@ await step('POST /api/bookings returns 404 and holds no time', async () => {
 });
 
 // ---- 2. Sitemap and robots.txt
-await step('sitemap lists only /, /my-team and /contact', async () => {
+await step('sitemap lists only /, /about-liz-turnbaugh-federman and /contact', async () => {
   const xml = await (await get('/sitemap.xml')).text();
   const locs = [...xml.matchAll(/<loc>([^<]*)<\/loc>/g)].map((m) => m[1]);
-  assert.deepEqual(locs, [`${siteUrl}/`, `${siteUrl}/my-team`, `${siteUrl}/contact`]);
+  assert.deepEqual(locs, [`${siteUrl}/`, `${siteUrl}/about-liz-turnbaugh-federman`, `${siteUrl}/contact`]);
 });
 await step('robots.txt keeps its rules and adds Disallow: /book', async () => {
   const lines = (await (await get('/robots.txt')).text()).split('\n').map((l) => l.trim()).filter(Boolean);
@@ -110,7 +110,7 @@ await step('toolkit unlocks with the attendee code', async () => {
 const PILOT_WORDS = ['strategy session', 'working together', 'ask-liz', 'attendee-interest', 'attendee-strategy-interest'];
 await step('attendee-only note: nothing about it reaches a visitor without the code', async () => {
   const anon = await browser.newContext();
-  for (const path of ['/', '/my-team', '/contact', '/thanks', '/attendee/', '/toolkit/', '/sitemap.xml', '/robots.txt', '/assets/site.js', '/assets/config.js', '/assets/site.css']) {
+  for (const path of ['/', '/about-liz-turnbaugh-federman', '/contact', '/thanks', '/attendee/', '/toolkit/', '/sitemap.xml', '/robots.txt', '/assets/site.js', '/assets/config.js', '/assets/site.css']) {
     const text = (await (await anon.request.get(BASE + path)).text()).toLowerCase();
     for (const w of PILOT_WORDS) assert.ok(!text.includes(w), `${path} mentions "${w}" without the attendee cookie`);
   }
@@ -165,7 +165,7 @@ await step('unlocked toolkit has no /book link', async () => {
 
 // ---- 4. Every page: nav, JSON-LD, internal links
 // /toolkit/ is the unlocked toolkit from here on (the cookie is set); /attendee/ is the code page.
-const pages = ['/', '/my-team', '/contact', '/privacy', '/thanks', '/attendee/', '/toolkit/', MADE_UP];
+const pages = ['/', '/about-liz-turnbaugh-federman', '/contact', '/privacy', '/thanks', '/attendee/', '/toolkit/', MADE_UP];
 const linkProblems = [];
 const checked = new Map();
 let linkCount = 0;
@@ -176,7 +176,7 @@ for (const p of pages) {
     // which the link check below covers.)
     const navs = await page.$$eval('.site-header nav, nav[aria-label="Main"]', (ns) => ns.map((n) => Array.from(n.querySelectorAll('a')).map((a) => [a.textContent.trim(), a.getAttribute('href')])));
     assert.equal(navs.length, 1, 'page has one site menu');
-    for (const links of navs) assert.deepEqual(links, [['Home', '/'], ['About Me', '/my-team'], ['Attendee Toolkit', '/toolkit/'], ['Contact', '/contact']]);
+    for (const links of navs) assert.deepEqual(links, [['Home', '/'], ['About Me', '/about-liz-turnbaugh-federman'], ['Attendee Toolkit', '/toolkit/'], ['Contact', '/contact']]);
   });
   await step(`${p}: JSON-LD has no Offer, Service or price`, async () => {
     const blocks = await page.$$eval('script[type="application/ld+json"]', (s) => s.map((x) => x.textContent));

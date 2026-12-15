@@ -92,8 +92,14 @@ await step('REset closing-slide QR (/reset) and /rd open the toolkit with their 
   assert.match(page.url(), /\/toolkit\/\?utm_source=rd-training.*utm_content=short-link$/);
 });
 
+await step('old /my-team address forwards permanently to the About Me page', async () => {
+  const r = await ctx.request.get(`${BASE}/my-team`, { maxRedirects: 0 });
+  assert.equal(r.status(), 301);
+  assert.equal(r.headers().location, '/about-liz-turnbaugh-federman');
+});
+
 // ---- 2. Every internal link resolves, and every #anchor exists on its target page
-const pages = ['/', '/my-team', '/book', '/privacy', '/thanks', '/attendee/', '/toolkit/'];
+const pages = ['/', '/about-liz-turnbaugh-federman', '/book', '/privacy', '/thanks', '/attendee/', '/toolkit/'];
 const linkProblems = [];
 let linkCount = 0;
 for (const p of pages) {
@@ -125,7 +131,7 @@ await step(`all ${linkCount} internal links and anchors resolve`, async () => as
 
 // ---- 3. Header navigation, clicked for real on every page
 await step('header links go where they say on every page', async () => {
-  const expected = [['Home', /\/$/], ['About Me', /\/my-team$/], ['Attendee Toolkit', /\/toolkit\/$/], ['Contact', /\/book#contact$/], ['Book a session', /\/book$/]];
+  const expected = [['Home', /\/$/], ['About Me', /\/about-liz-turnbaugh-federman$/], ['Attendee Toolkit', /\/toolkit\/$/], ['Contact', /\/book#contact$/], ['Book a session', /\/book$/]];
   for (const p of pages) {
     for (const [text, re] of expected) {
       await page.goto(BASE + p);
@@ -185,7 +191,7 @@ await step('built pages carry the site address, the sitemap is right, robots kee
   const offers = ld['@graph'].find((n) => n['@type'] === 'ProfessionalService').makesOffer.map((o) => [o.name, o.price]);
   assert.deepEqual(offers, [['The Client-Driven Visibility Session', '297']]);
   const sitemap = await (await ctx.request.get(BASE + '/sitemap.xml')).text();
-  assert.deepEqual([...sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)].map((m) => m[1]), [`${siteUrl}/`, `${siteUrl}/my-team`, `${siteUrl}/book`]);
+  assert.deepEqual([...sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)].map((m) => m[1]), [`${siteUrl}/`, `${siteUrl}/about-liz-turnbaugh-federman`, `${siteUrl}/book`]);
   const robots = await (await ctx.request.get(BASE + '/robots.txt')).text();
   for (const path of ['/toolkit/', '/attendee/', '/thanks']) assert.ok(robots.includes(`Disallow: ${path}`), path);
 });

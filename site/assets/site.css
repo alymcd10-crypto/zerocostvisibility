@@ -348,12 +348,13 @@ button.cal-day[aria-pressed="true"]{background:var(--navy);color:var(--paper)}
 /* Team page: the story */
 .story{padding-block:80px 96px}
 .story-grid{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:48px 72px;align-items:start}
-.story-head{grid-column:1 / -1;display:flex;flex-direction:column;gap:20px;max-width:900px}
+.story-head{grid-column:1 / -1;display:flex;flex-direction:column;gap:20px;max-width:1200px}
 .story-head h1{font-size:clamp(40px,5.2vw,72px);line-height:1.03}
 .story-sub{font-family:var(--display);font-style:italic;font-size:clamp(24px,2.4vw,32px);line-height:1.25;color:var(--gold-text)}
 .story-photo{margin:0;position:sticky;top:32px}
 .story-photo img{width:100%;height:auto;aspect-ratio:4/5;object-fit:cover;object-position:50% 12%}
 .story-copy{display:flex;flex-direction:column;gap:20px;max-width:34em;padding-top:8px}
+.story-copy p a{color:var(--ink);text-underline-offset:4px}
 .story-copy h2{font-size:clamp(30px,3vw,42px);line-height:1.08;margin-top:20px}
 .story-lead{font-family:var(--display);font-size:clamp(23px,2.1vw,28px);line-height:1.35;color:var(--ink)}
 .story-beat{font-family:var(--display);font-size:clamp(34px,3.4vw,46px);line-height:1;font-weight:600;color:var(--ink);padding-left:20px;border-left:2px solid var(--gold)}
