@@ -71,16 +71,15 @@
     }
   });
 
-  function encode(form) {
-    return new URLSearchParams(new FormData(form)).toString();
-  }
-
-  function submitToNetlify(form) {
+  function submitToNetlify(form, keepalive) {
     if (!isLive) return Promise.resolve('preview');
+    var fields = new FormData(form);
+    if (form.id === 'gate-form') fields.delete('code');
     return fetch('/', {
       method: 'POST',
+      keepalive: !!keepalive,
       headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
-      body: encode(form)
+      body: new URLSearchParams(fields).toString()
     }).then(function (r) { if (!r.ok) throw new Error('Form error ' + r.status); return 'sent'; });
   }
 
@@ -137,6 +136,9 @@
       var btn = gate.querySelector('button[type="submit"]');
       var f = gate.elements;
       var source = params.get('utm_content') || '';
+      if (btn.disabled) return;
+      var label = btn.firstChild.nodeValue;
+      btn.firstChild.nodeValue = 'Opening toolkit… ';
       btn.disabled = true;
       err.hidden = true;
       fetch('/api/toolkit-access', {
@@ -149,15 +151,10 @@
           if (r.ok) {
             track('toolkit_unlock', { source: source });
             // Adds the attendee to Liz's Netlify form list; the unlock never waits on it.
-            var sent = submitToNetlify(gate).catch(function () {});
-            var go = function () {
-              // Reloading would put the visitor back where they were on the code page;
-              // the toolkit scrolls to the #section itself.
-              try { history.scrollRestoration = 'manual'; } catch (e2) {}
-              if (location.pathname.indexOf('/toolkit') === 0) location.reload();
-              else location.href = '/toolkit/';
-            };
-            Promise.race([sent, new Promise(function (res) { setTimeout(res, 1500); })]).then(go);
+            try { submitToNetlify(gate, true).catch(function () {}); } catch (e3) {}
+            try { history.scrollRestoration = 'manual'; } catch (e2) {}
+            if (location.pathname.indexOf('/toolkit') === 0) location.reload();
+            else location.href = '/toolkit/';
             return;
           }
           if (r.status === 401) track('toolkit_code_fail');
@@ -168,6 +165,7 @@
       });
 
       function showError(message) {
+        btn.firstChild.nodeValue = label;
         btn.disabled = false;
         err.textContent = message;
         err.hidden = false;

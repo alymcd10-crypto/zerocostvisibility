@@ -113,7 +113,8 @@
 [[headers]]
   for = "/assets/*"
   [headers.values]
-    Cache-Control = "public, max-age=0, must-revalidate"
+    # Phones reuse the stylesheet and scripts for 10 minutes instead of re-checking on every page.
+    Cache-Control = "public, max-age=600, stale-while-revalidate=86400"
 
 [[headers]]
   for = "/assets/img/*"

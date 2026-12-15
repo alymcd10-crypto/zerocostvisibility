@@ -1,6 +1,4 @@
-import type { Config } from "@netlify/functions";
-import { db } from "../../db/index.js";
-import { toolkitAccess } from "../../db/schema.js";
+import type { Config, Context } from "@netlify/functions";
 import { DEFAULT_CODE, checkCode, cookieHeader, createToken, signingSecret } from "../lib/access-token.js";
 
 const EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
@@ -10,7 +8,7 @@ const json = (body: unknown, status = 200, headers: Record<string, string> = {})
 
 // POST /api/toolkit-access { email, code, source } → sets the signed attendee cookie.
 // The attendee codes are set in Netlify (TOOLKIT_CODE, comma-separated); the code in the page is never trusted.
-export default async (req: Request) => {
+export default async (req: Request, context: Context) => {
   if (req.method !== "POST") return json({ error: "Method not allowed" }, 405);
 
   let body: Record<string, unknown>;
@@ -36,16 +34,23 @@ export default async (req: Request) => {
     return json({ error: "That code doesn't match. It's on the review slide and the closing slide." }, 401);
   }
 
-  try {
-    await db.insert(toolkitAccess).values({ email, source: s("source").slice(0, 60) });
-  } catch (err) {
-    // The list is nice to have; never lock an attendee out because of it.
-    console.error("toolkit_access insert failed", err);
-  }
-
   const token = await createToken(signingSecret(Netlify.env.get("TOOLKIT_SECRET"), code));
+  // The list write runs after the reply so the attendee never waits on it.
+  const saved = recordAccess(email, s("source").slice(0, 60));
+  if (typeof context?.waitUntil === "function") context.waitUntil(saved);
+  else await saved;
   return json({ ok: true }, 200, { "Set-Cookie": cookieHeader(token) });
 };
+
+async function recordAccess(email: string, source: string) {
+  try {
+    const { db } = await import("../../db/index.js");
+    const { toolkitAccess } = await import("../../db/schema.js");
+    await db.insert(toolkitAccess).values({ email, source });
+  } catch (err) {
+    console.error("toolkit_access insert failed", err);
+  }
+}
 
 export const config: Config = {
   path: "/api/toolkit-access",
