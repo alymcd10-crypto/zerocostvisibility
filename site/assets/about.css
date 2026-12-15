@@ -10,10 +10,10 @@
 .about-liz figure img{width:100%;height:100%;object-fit:cover}
 
 /* Breadcrumb */
-.al-crumbs ol{list-style:none;display:flex;gap:10px;margin:0;padding:26px 0 0;font-size:12px;letter-spacing:1.2px;text-transform:uppercase;color:var(--muted)}
+.al-crumbs ol{list-style:none;display:flex;gap:10px;margin:0;padding:20px 0 0;font-size:12px;letter-spacing:1.2px;text-transform:uppercase;color:var(--muted)}
 .al-crumbs li + li::before{content:"/";margin-right:10px;color:var(--line)}
-.al-crumbs a{color:var(--muted);text-underline-offset:4px;display:inline-block;padding-block:6px}
-.al-crumbs li[aria-current]{padding-block:6px;color:var(--ink)}
+.al-crumbs a{color:var(--muted);text-underline-offset:4px;display:inline-block;padding-block:11px}
+.al-crumbs li[aria-current]{padding-block:11px;color:var(--ink)}
 
 /* 1. Hero */
 .al-hero{padding-bottom:96px}
