@@ -426,7 +426,7 @@ button.cal-day[aria-pressed="true"]{background:var(--navy);color:var(--paper)}
 /* Printed toolkit: letter size, each step on its own page, nothing split across a page break */
 @page{size:letter;margin:.6in .55in}
 @media print{
-  .site-header,.site-footer,.skip-link,.tk-tabs,.tk-print,.tk-cta,.tk-ask,.tk-team,.copy-btn{display:none !important}
+  .site-header,.site-footer,.skip-link,.tk-tabs,.tk-print,.tk-cta,.tk-ask,.tk-offer,.tk-team,.copy-btn{display:none !important}
   body{font-size:13px}
   .wrap{max-width:none;padding-inline:0}
   .tk-intro{padding-block:0 14px}
