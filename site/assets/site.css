@@ -354,6 +354,7 @@ button.cal-day[aria-pressed="true"]{background:var(--navy);color:var(--paper)}
 .story-photo{margin:0;position:sticky;top:32px}
 .story-photo img{width:100%;height:auto;aspect-ratio:4/5;object-fit:cover;object-position:50% 12%}
 .story-copy{display:flex;flex-direction:column;gap:20px;max-width:34em;padding-top:8px}
+.story-copy h2{font-size:clamp(30px,3vw,42px);line-height:1.08;margin-top:20px}
 .story-lead{font-family:var(--display);font-size:clamp(23px,2.1vw,28px);line-height:1.35;color:var(--ink)}
 .story-beat{font-family:var(--display);font-size:clamp(34px,3.4vw,46px);line-height:1;font-weight:600;color:var(--ink);padding-left:20px;border-left:2px solid var(--gold)}
 @media (max-width:860px){.story{padding-block:44px 56px}.story-grid{grid-template-columns:1fr;gap:32px}.story-photo{position:static;max-width:none}.story-photo img{aspect-ratio:1/1;object-position:50% 8%}}

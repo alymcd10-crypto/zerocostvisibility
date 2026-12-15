@@ -303,7 +303,7 @@
         msg.hidden = false;
         msg.textContent = state === 'preview'
           ? 'Preview only: messages start arriving once the site is live on Netlify.'
-          : "Thanks, your note is on its way to Liz. She replies within two business days.";
+          : "Thanks, your note is on its way to Liz.";
       }).catch(function () {
         btn.disabled = false;
         msg.hidden = false;
