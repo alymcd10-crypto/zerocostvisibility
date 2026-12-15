@@ -92,14 +92,33 @@ await step('REset closing-slide QR (/reset) and /rd open the toolkit with their 
   assert.match(page.url(), /\/toolkit\/\?utm_source=rd-training.*utm_content=short-link$/);
 });
 
-await step('old /my-team address forwards permanently to the About Me page', async () => {
+await step('the team and mentor page is back at /my-team, with one H1 and a link to About Liz', async () => {
   const r = await ctx.request.get(`${BASE}/my-team`, { maxRedirects: 0 });
-  assert.equal(r.status(), 301);
-  assert.equal(r.headers().location, '/about-liz-turnbaugh-federman');
+  assert.equal(r.status(), 200);
+  await page.goto(`${BASE}/my-team`);
+  assert.equal(await page.locator('h1').count(), 1);
+  assert.ok(await page.locator('nav a[href="/about-liz-turnbaugh-federman"]').count());
+});
+
+await step('About Liz: one H1 with the hyphenated name, required sections, full answers in the HTML, no phone number', async () => {
+  const html = await (await ctx.request.get(`${BASE}/about-liz-turnbaugh-federman`)).text();
+  assert.equal((html.match(/<h1[\s>]/g) || []).length, 1);
+  assert.match(html, /<h1[^>]*>Liz Turnbaugh-Federman<\/h1>/);
+  assert.ok(!html.includes('Turnbaugh Federman",') || html.includes('"alternateName": "Liz Turnbaugh Federman"'));
+  assert.equal(html.replace('"alternateName": "Liz Turnbaugh Federman"', '').includes('Turnbaugh Federman'), false);
+  for (const id of ['client-driven-visibility-system', 'speaking', 'frequently-asked-questions']) assert.ok(html.includes(`id="${id}"`), id);
+  assert.equal((html.match(/<details>/g) || []).length, 8);
+  assert.ok(html.includes('Liz does not personally purchase individual real estate leads.'));
+  assert.equal(/tel:|847-343/.test(html), false);
+  const graph = JSON.parse(html.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/)[1])['@graph'];
+  const ids = new Set(graph.map((n) => n['@id']));
+  const refs = JSON.stringify(graph).match(/\{"@id":"[^"]+"\}/g).map((r) => JSON.parse(r)['@id']);
+  for (const ref of refs) assert.ok(ids.has(ref), `dangling @id ${ref}`);
+  assert.equal(graph.filter((n) => n['@type'] === 'Person').length, 1);
 });
 
 // ---- 2. Every internal link resolves, and every #anchor exists on its target page
-const pages = ['/', '/about-liz-turnbaugh-federman', '/book', '/privacy', '/thanks', '/attendee/', '/toolkit/'];
+const pages = ['/', '/about-liz-turnbaugh-federman', '/my-team', '/book', '/privacy', '/thanks', '/attendee/', '/toolkit/'];
 const linkProblems = [];
 let linkCount = 0;
 for (const p of pages) {
@@ -131,7 +150,7 @@ await step(`all ${linkCount} internal links and anchors resolve`, async () => as
 
 // ---- 3. Header navigation, clicked for real on every page
 await step('header links go where they say on every page', async () => {
-  const expected = [['Home', /\/$/], ['About Me', /\/about-liz-turnbaugh-federman$/], ['Attendee Toolkit', /\/toolkit\/$/], ['Contact', /\/book#contact$/], ['Book a session', /\/book$/]];
+  const expected = [['Home', /\/$/], ['About Liz', /\/about-liz-turnbaugh-federman$/], ['Attendee Toolkit', /\/toolkit\/$/], ['Contact', /\/book#contact$/], ['Book a session', /\/book$/]];
   for (const p of pages) {
     for (const [text, re] of expected) {
       await page.goto(BASE + p);

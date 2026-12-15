@@ -165,18 +165,18 @@ await step('unlocked toolkit has no /book link', async () => {
 
 // ---- 4. Every page: nav, JSON-LD, internal links
 // /toolkit/ is the unlocked toolkit from here on (the cookie is set); /attendee/ is the code page.
-const pages = ['/', '/about-liz-turnbaugh-federman', '/contact', '/privacy', '/thanks', '/attendee/', '/toolkit/', MADE_UP];
+const pages = ['/', '/about-liz-turnbaugh-federman', '/my-team', '/contact', '/privacy', '/thanks', '/attendee/', '/toolkit/', MADE_UP];
 const linkProblems = [];
 const checked = new Map();
 let linkCount = 0;
 for (const p of pages) {
   await page.goto(BASE + p);
-  await step(`${p}: nav is only Home, About Me, Attendee Toolkit and Contact`, async () => {
+  await step(`${p}: nav is only Home, About Liz, Attendee Toolkit and Contact`, async () => {
     // The site menu. (The unlocked toolkit also has its own row of section tabs, all #anchors,
     // which the link check below covers.)
     const navs = await page.$$eval('.site-header nav, nav[aria-label="Main"]', (ns) => ns.map((n) => Array.from(n.querySelectorAll('a')).map((a) => [a.textContent.trim(), a.getAttribute('href')])));
     assert.equal(navs.length, 1, 'page has one site menu');
-    for (const links of navs) assert.deepEqual(links, [['Home', '/'], ['About Me', '/about-liz-turnbaugh-federman'], ['Attendee Toolkit', '/toolkit/'], ['Contact', '/contact']]);
+    for (const links of navs) assert.deepEqual(links, [['Home', '/'], ['About Liz', '/about-liz-turnbaugh-federman'], ['Attendee Toolkit', '/toolkit/'], ['Contact', '/contact']]);
   });
   await step(`${p}: JSON-LD has no Offer, Service or price`, async () => {
     const blocks = await page.$$eval('script[type="application/ld+json"]', (s) => s.map((x) => x.textContent));

@@ -21,6 +21,8 @@ export const ALLOWED = [
     reason: "Tells search engines not to list /book. Asked for; it names the address only, and /book redirects to /contact." },
   { file: "index.html", word: "speaking", near: 'data-track="partner_cta" data-track-location="speaking"',
     reason: "Google Analytics label on the RD Training Systems button, kept so the analytics reports don't change. Never shown on the page." },
+  { file: "about-liz-turnbaugh-federman.html", word: "speaking", near: "",
+    reason: "The About Liz page describes Liz as a speaker and invites event organizers to ask for information through the contact form, as its approved copy requires. It shows no rate, package, calendar or payment. The empty `near` covers this one word on this one page only; every other offer word is still blocked there." },
   { file: "toolkit/index.html", word: "raving fan", near: "For your top 10 to 15 raving fans",
     reason: "A line from the talk describing past clients, not an offer. Only sent to visitors who entered the attendee code." },
 ];
