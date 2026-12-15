@@ -231,6 +231,8 @@ p{margin:0}
 .review-card .tpl-best{font-size:16px;line-height:1.6;color:var(--ink)}
 .tk-offer{background:var(--white);border-left:3px solid var(--pink);padding:24px;display:flex;flex-direction:column;gap:12px;align-items:flex-start;margin-top:8px}
 .tk-offer h3{font-size:28px;line-height:1.15}
+.tk-offer h3 em{color:var(--gold-text)}
+.tk-section > .tk-offer,.tk-block > .tk-offer{margin-top:24px;max-width:720px}
 .tk-offer p{font-size:18px;line-height:1.55;color:var(--ink)}
 /* Toolkit worksheets: sub-blocks, tables, self-score */
 .tk-block{display:flex;flex-direction:column;gap:14px;padding-top:12px}
@@ -407,7 +409,7 @@ button.cal-day[aria-pressed="true"]{background:var(--navy);color:var(--paper)}
 @media (max-width:700px){.referral-inner{padding-block:56px}}
 
 /* Toolkit: closing notes (inside the locked toolkit) */
-.tk-ask{margin-top:56px;background:var(--blush);border-left:2px solid var(--pink);padding:40px;display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:32px 56px;align-items:start}
+.tk-ask{scroll-margin-top:84px;margin-top:56px;background:var(--blush);border-left:2px solid var(--pink);padding:40px;display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:32px 56px;align-items:start}
 .tk-ask-copy{display:flex;flex-direction:column;gap:14px}
 .tk-ask-copy h2{font-size:clamp(30px,3vw,40px)}
 .tk-ask-form{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin:0}
