@@ -268,7 +268,7 @@ await step('/contact form posts form-name=contact with every field', async () =>
 await step('/strategy-session shows both prices and its request form posts form-name=contact', async () => {
   await page.goto(`${BASE}/strategy-session`);
   const text = await page.locator('main').innerText();
-  assert.ok(text.includes('$300') && text.includes('$275'), 'both prices are on the page');
+  assert.ok(text.includes('$300') && text.includes('$250') && !text.includes('$275'), 'both prices are on the page');
   assert.equal(await page.locator('meta[name=robots]').count(), 0, 'the page can be indexed');
   const form = page.locator('#contact-form');
   const honeypot = await form.getAttribute('netlify-honeypot');

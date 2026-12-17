@@ -48,3 +48,5 @@
 .ss-photo{flex:0 1 380px;min-width:0;margin:48px 0;border-bottom:4px solid var(--pink)}
 .ss-photo img{display:block;width:100%;height:auto;aspect-ratio:4/5;object-fit:cover;object-position:50% 10%}
 @media (max-width:900px){.ss-photo{order:-1;flex-basis:100%;margin:20px 0 0}.ss-photo img{aspect-ratio:5/4;object-position:50% 18%}}
+.ss-was{position:relative;display:inline-block;margin-right:10px;font-size:.7em;font-weight:500;color:var(--muted);text-decoration:none}
+.ss-was::after{content:"";position:absolute;left:-5px;right:-5px;top:50%;height:2px;background:var(--pink-strong,#E79AAA);transform:rotate(-14deg);border-radius:2px}
