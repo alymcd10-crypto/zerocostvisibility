@@ -68,10 +68,10 @@ await step('POST /api/bookings returns 404 and holds no time', async () => {
 });
 
 // ---- 2. Sitemap and robots.txt
-await step('sitemap lists only /, /about-liz-turnbaugh-federman and /contact', async () => {
+await step('sitemap lists only /, /about-liz-turnbaugh-federman, /contact and /strategy-session', async () => {
   const xml = await (await get('/sitemap.xml')).text();
   const locs = [...xml.matchAll(/<loc>([^<]*)<\/loc>/g)].map((m) => m[1]);
-  assert.deepEqual(locs, [`${siteUrl}/`, `${siteUrl}/about-liz-turnbaugh-federman`, `${siteUrl}/contact`]);
+  assert.deepEqual(locs, [`${siteUrl}/`, `${siteUrl}/about-liz-turnbaugh-federman`, `${siteUrl}/contact`, `${siteUrl}/strategy-session`]);
 });
 await step('robots.txt keeps its rules and adds Disallow: /book', async () => {
   const lines = (await (await get('/robots.txt')).text()).split('\n').map((l) => l.trim()).filter(Boolean);
@@ -171,12 +171,17 @@ const checked = new Map();
 let linkCount = 0;
 for (const p of pages) {
   await page.goto(BASE + p);
-  await step(`${p}: nav is only Home, About Liz, Attendee Toolkit and Contact`, async () => {
+  await step(`${p}: nav is only Home, About Liz, Attendee Toolkit, Contact and (off the toolkit) Book a Session`, async () => {
     // The site menu. (The unlocked toolkit also has its own row of section tabs, all #anchors,
     // which the link check below covers.)
     const navs = await page.$$eval('.site-header nav, nav[aria-label="Main"]', (ns) => ns.map((n) => Array.from(n.querySelectorAll('a')).map((a) => [a.textContent.trim(), a.getAttribute('href')])));
     assert.equal(navs.length, 1, 'page has one site menu');
-    for (const links of navs) assert.deepEqual(links, [['Home', '/'], ['About Liz', '/about-liz-turnbaugh-federman'], ['Attendee Toolkit', '/toolkit/'], ['Contact', '/contact']]);
+    // The strategy session page went live on 17 December 2026. Its menu link sits before Contact on
+    // every public page; the toolkit pages keep the original four links.
+    const base = [['Home', '/'], ['About Liz', '/about-liz-turnbaugh-federman'], ['Attendee Toolkit', '/toolkit/']];
+    const onToolkit = p === '/attendee/' || p === '/toolkit/';
+    const want = onToolkit ? [...base, ['Contact', '/contact']] : [...base, ['Book a Session', '/strategy-session'], ['Contact', '/contact']];
+    for (const links of navs) assert.deepEqual(links, want);
   });
   await step(`${p}: JSON-LD has no Offer, Service or price`, async () => {
     const blocks = await page.$$eval('script[type="application/ld+json"]', (s) => s.map((x) => x.textContent));

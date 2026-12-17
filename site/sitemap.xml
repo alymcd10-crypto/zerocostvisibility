@@ -3,4 +3,5 @@
   <url><loc>{{SITE_URL}}/</loc></url>
   <url><loc>{{SITE_URL}}/about-liz-turnbaugh-federman</loc></url>
   <url><loc>{{SITE_URL}}/{{#live}}book{{/live}}{{#private}}contact{{/private}}</loc></url>
+  <url><loc>{{SITE_URL}}/strategy-session</loc></url>
 </urlset>
