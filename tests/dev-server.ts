@@ -7,7 +7,7 @@ import { createServer } from "node:http";
 import { readFile, stat } from "node:fs/promises";
 import { extname, join, normalize } from "node:path";
 import {
-  DEFAULT_CODE, checkCode, codeMatches, cookieHeader, createToken, readCookie, signingSecret, verifyToken,
+  DEFAULT_CODE, EVENT_CODES, checkCode, codeMatches, cookieHeader, createToken, readCookie, signingSecret, verifyToken,
 } from "../netlify/lib/access-token.ts";
 import { BOOKING_RULES, bookableRange, slotError } from "../netlify/lib/booking-rules.ts";
 import { attendeeInquiryOn, offersLive } from "../netlify/lib/offers-mode.mjs";
@@ -57,7 +57,8 @@ createServer(async (req, res) => {
     if (!result.ok) return send(401, { error: "That code doesn't match. It's on the review slide and the closing slide." });
     access.push({ email: b.email, source: b.source ?? "" });
     // Plain http in the test, so the Secure flag is dropped here only.
-    return send(200, { ok: true }, { "Set-Cookie": cookieHeader(await createToken(SECRET)).replace("; Secure", "") });
+    const event = EVENT_CODES.find((e) => codeMatches(b.code ?? "", e.code))?.code ?? "";
+    return send(200, { ok: true, event }, { "Set-Cookie": cookieHeader(await createToken(SECRET)).replace("; Secure", "") });
   }
 
   const notFound = async () => {
