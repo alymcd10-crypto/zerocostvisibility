@@ -1,7 +1,8 @@
 /* Strategy pages: the live strategy page, and the drafts still under review.
    Loaded after site.css on those pages only. A few layout rules in site.css are built only
    when offers are live, so the ones these pages use are repeated here to look the same in
-   either mode. Built into Deploy Previews only until the pages launch (scripts/build.mjs). */
+   either mode. Ships with the live strategy page; the draft pages that also use it are
+   built into Deploy Previews only (scripts/build.mjs). */
 .page-hero{display:flex;flex-direction:column;gap:20px;padding-block:72px 56px;max-width:860px}
 @media (max-width:700px){.page-hero{padding-block:40px 32px}}
 .claim{font-family:var(--display);font-size:clamp(21px,2vw,25px);line-height:1.35;color:var(--ink);max-width:36em;padding-left:18px;border-left:2px solid var(--gold)}
@@ -36,19 +37,12 @@
 .speaking-page-copy p a{color:var(--ink);text-underline-offset:4px}
 .review{color:var(--rose);font-weight:600}
 
-/* Strategy page: prices and request layout */
+/* Strategy page: amounts and request layout */
 .ss-prices{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;max-width:640px}
 @media (max-width:560px){.ss-prices{grid-template-columns:minmax(0,1fr)}}
 .ss-price{background:var(--white);border:1px solid var(--line);border-top:3px solid var(--pink);padding:20px 22px;display:flex;flex-direction:column;gap:4px;font-size:15px}
 .ss-price-attendee{border-top-color:var(--gold)}
 .ss-amount{font-family:var(--display);font-size:40px;line-height:1;font-weight:600;color:var(--ink)}
-.ss-book{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:32px;align-items:start}
-@media (max-width:860px){.ss-book{grid-template-columns:minmax(0,1fr)}}
-.ss-attendee{background:var(--white);border-left:3px solid var(--gold);padding:14px 18px;display:flex;flex-direction:column;gap:4px;font-size:15px}
-.ss-attendee-price{font-family:var(--display);font-size:22px;color:var(--ink)}
-.ss-pick{display:flex;flex-direction:column;gap:18px}
-.ss-pick h2{font-size:30px}
-.ss-calendar{border:1px dashed var(--line);background:var(--white);padding:28px 22px;font-size:15px}
 .ss-hero{display:flex;flex-wrap:wrap;align-items:center;gap:0 56px}
 .ss-hero .page-hero{flex:1 1 460px;min-width:0}
 .ss-photo{flex:0 1 380px;min-width:0;margin:48px 0;border-bottom:4px solid var(--pink)}

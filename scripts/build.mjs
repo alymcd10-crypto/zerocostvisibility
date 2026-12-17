@@ -22,9 +22,11 @@ const pilot = !live && attendeeInquiryOn(process.env.ATTENDEE_INQUIRY);
 
 // Whole files that belong to one mode only (paths inside site/).
 const LIVE_ONLY = ["book.html", "assets/img/liz-speaking.jpg"];
-const PRIVATE_ONLY = ["contact.html", "404.html"];
+// strategy-session.html is the private-mode way to request a session; the full site sells its
+// session on book.html instead, so the two never appear together.
+const PRIVATE_ONLY = ["contact.html", "404.html", "strategy-session.html"];
 
-// Draft pages under review (the strategy pages). They are built into Deploy Previews and
+// Draft pages under review. They are built into Deploy Previews and
 // branch deploys only, never into a production deploy, so the live site cannot serve them
 // by direct URL until they are approved. Netlify sets CONTEXT on every build. Each page
 // carries noindex and nothing on the site links to them. To launch them, remove them from

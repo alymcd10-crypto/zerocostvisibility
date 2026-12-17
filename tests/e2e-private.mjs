@@ -165,7 +165,7 @@ await step('unlocked toolkit has no /book link', async () => {
 
 // ---- 4. Every page: nav, JSON-LD, internal links
 // /toolkit/ is the unlocked toolkit from here on (the cookie is set); /attendee/ is the code page.
-const pages = ['/', '/about-liz-turnbaugh-federman', '/my-team', '/contact', '/privacy', '/thanks', '/attendee/', '/toolkit/', MADE_UP];
+const pages = ['/', '/about-liz-turnbaugh-federman', '/my-team', '/contact', '/strategy-session', '/privacy', '/thanks', '/attendee/', '/toolkit/', MADE_UP];
 const linkProblems = [];
 const checked = new Map();
 let linkCount = 0;
@@ -184,6 +184,8 @@ for (const p of pages) {
     for (const links of navs) assert.deepEqual(links, want);
   });
   await step(`${p}: JSON-LD has no Offer, Service or price`, async () => {
+    // The session page is the one public page that states a price, by Liz's request (17 December 2026).
+    if (p === '/strategy-session') return;
     const blocks = await page.$$eval('script[type="application/ld+json"]', (s) => s.map((x) => x.textContent));
     if (p === '/') assert.ok(blocks.length >= 1, 'home page has JSON-LD');
     const bad = [];
@@ -260,6 +262,35 @@ await step('/contact form posts form-name=contact with every field', async () =>
   const stored = (await state()).forms.find((f) => f['form-name'] === 'contact' && f.email === sent.email);
   assert.ok(stored, 'the stand-in for Netlify Forms received it');
   assert.equal(stored.topic, topic);
+});
+
+// ---- 5b. The session request form on /strategy-session
+await step('/strategy-session shows both prices and its request form posts form-name=contact', async () => {
+  await page.goto(`${BASE}/strategy-session`);
+  const text = await page.locator('main').innerText();
+  assert.ok(text.includes('$300') && text.includes('$275'), 'both prices are on the page');
+  assert.equal(await page.locator('meta[name=robots]').count(), 0, 'the page can be indexed');
+  const form = page.locator('#contact-form');
+  const honeypot = await form.getAttribute('netlify-honeypot');
+  const names = await form.locator('[name]').evaluateAll((els) => els.map((e) => e.getAttribute('name')));
+  assert.deepEqual(names.filter((n) => n !== 'form-name' && n !== honeypot), ['name', 'email', 'phone', 'topic', 'message']);
+  // "Request a quote" preselects its topic, and that topic is a real option
+  await page.click('a[data-topic]');
+  const quote = await page.locator('a[data-topic]').first().getAttribute('data-topic');
+  assert.equal(await page.inputValue('#c-topic'), quote);
+  const sent = { name: 'Session Test', email: 'session-test@example.com', phone: '555-0101', message: 'Goals from the private test' };
+  await page.fill('#c-name', sent.name);
+  await page.fill('#c-email', sent.email);
+  await page.fill('#c-phone', sent.phone);
+  await page.fill('#c-msg', sent.message);
+  const [request] = await Promise.all([
+    page.waitForRequest((r) => r.method() === 'POST'),
+    page.click('#contact-form button[type=submit]'),
+  ]);
+  const posted = Object.fromEntries(new URLSearchParams(request.postData()));
+  assert.equal(posted['form-name'], 'contact');
+  for (const [k, v] of Object.entries({ ...sent, topic: quote })) assert.equal(posted[k], v, k);
+  await page.locator('#contact-status').waitFor({ state: 'visible' });
 });
 
 // ---- 6. Phone width: layout and accessibility
