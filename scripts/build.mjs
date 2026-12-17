@@ -29,7 +29,9 @@ const PRIVATE_ONLY = ["contact.html", "404.html"];
 // by direct URL until they are approved. Netlify sets CONTEXT on every build. Each page
 // carries noindex and nothing on the site links to them. To launch them, remove them from
 // this list, take noindex off, and add them to the sitemap and navigation.
-const DRAFT_ONLY = ["strategy-session.html", "system.html", "about.html", "speaking.html", "assets/strategy-pages.css"];
+// strategy-session.html launched 17 December 2026 (the request form, no calendar or payment yet). Its
+// stylesheet is still shared with the remaining drafts, so it ships too.
+const DRAFT_ONLY = ["system.html", "about.html", "speaking.html"];
 const drafts = process.env.CONTEXT !== "production";
 
 const src = join(root, "site");

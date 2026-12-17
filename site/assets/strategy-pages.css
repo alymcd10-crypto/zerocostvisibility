@@ -1,4 +1,4 @@
-/* Draft strategy pages (/strategy-session, /system, /about, /speaking).
+/* Strategy pages: the live strategy page, and the drafts still under review.
    Loaded after site.css on those pages only. A few layout rules in site.css are built only
    when offers are live, so the ones these pages use are repeated here to look the same in
    either mode. Built into Deploy Previews only until the pages launch (scripts/build.mjs). */
@@ -36,8 +36,12 @@
 .speaking-page-copy p a{color:var(--ink);text-underline-offset:4px}
 .review{color:var(--rose);font-weight:600}
 
-/* Strategy session booking page */
-.ss-facts{font-size:15px;padding:16px 0;border-block:1px solid var(--line)}
+/* Strategy page: prices and request layout */
+.ss-prices{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;max-width:640px}
+@media (max-width:560px){.ss-prices{grid-template-columns:minmax(0,1fr)}}
+.ss-price{background:var(--white);border:1px solid var(--line);border-top:3px solid var(--pink);padding:20px 22px;display:flex;flex-direction:column;gap:4px;font-size:15px}
+.ss-price-attendee{border-top-color:var(--gold)}
+.ss-amount{font-family:var(--display);font-size:40px;line-height:1;font-weight:600;color:var(--ink)}
 .ss-book{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:32px;align-items:start}
 @media (max-width:860px){.ss-book{grid-template-columns:minmax(0,1fr)}}
 .ss-attendee{background:var(--white);border-left:3px solid var(--gold);padding:14px 18px;display:flex;flex-direction:column;gap:4px;font-size:15px}
