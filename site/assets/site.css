@@ -42,6 +42,8 @@ p{margin:0}
 .form-note a/*{{#live}}*/,.booking-fallback a/*{{/live}}*/{display:inline-block;padding-block:8px}
 .sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 .sr-only:focus{position:static;width:auto;height:auto;clip:auto;padding:8px 24px;display:block}
+/* Service mark: kept small and raised so it does not compete with the name. */
+.sm-mark{font-size:max(.5em,7px);line-height:0;vertical-align:.7em;margin-left:.08em;font-weight:400;letter-spacing:0}
 
 /* Header */
 .site-header{border-bottom:1px solid var(--line)}
