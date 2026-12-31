@@ -50,3 +50,18 @@
 @media (max-width:900px){.ss-photo{order:-1;flex-basis:100%;margin:20px 0 0}.ss-photo img{aspect-ratio:5/4;object-position:50% 18%}}
 .ss-was{position:relative;display:inline-block;margin-right:10px;font-size:.7em;font-weight:500;color:var(--muted);text-decoration:none}
 .ss-was::after{content:"";position:absolute;left:-5px;right:-5px;top:50%;height:2px;background:var(--pink-strong,#E79AAA);transform:rotate(-14deg);border-radius:2px}
+
+/* Definition page (/client-driven-visibility): quick facts and the comparison table */
+.cdv-facts{margin:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 32px;border-top:1px solid var(--line);font-size:15px}
+.cdv-facts div{padding:14px 0;border-bottom:1px solid var(--line)}
+.cdv-facts dt{font-size:12px;font-weight:600;letter-spacing:2px;text-transform:uppercase;color:var(--muted)}
+.cdv-facts dd{margin:4px 0 0;color:var(--ink)}
+@media (max-width:640px){.cdv-facts{grid-template-columns:minmax(0,1fr)}}
+.cdv-table-wrap{overflow-x:auto;max-width:960px}
+.cdv-table{width:100%;border-collapse:collapse;font-size:15px;background:var(--white);border:1px solid var(--line)}
+.cdv-table th,.cdv-table td{padding:14px 16px;text-align:left;vertical-align:top;border-bottom:1px solid var(--line)}
+.cdv-table thead th{font-family:var(--display);font-size:20px;font-weight:600;color:var(--ink);border-bottom:2px solid var(--gold)}
+.cdv-table tbody th{font-weight:600;color:var(--ink);width:26%}
+.cdv-table td:last-child{background:var(--blush)}
+.page-hero .lede{max-width:38em}
+.page-hero a,.stack p a,.faq p a{color:var(--ink);text-underline-offset:4px}

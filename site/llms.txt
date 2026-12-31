@@ -1,0 +1,12 @@
+# Client-Driven Visibility
+
+> Client-driven visibility is a way of growing a real estate business in which the people an agent has already served, not ads or purchased leads, are the main reason new clients find and choose that agent. The Client-Driven Visibility System was created by Liz Turnbaugh-Federman, an Illinois REALTOR® and real estate speaker with The Leslie McDonnell Team at RE/MAX Suburban in Libertyville, Illinois. She first taught it at The REset Executive Training, hosted by RD Training Systems, on December 15 and 16, 2026.
+
+Client-driven visibility is a way of running a real estate business. It is not a search engine optimization (SEO) or generative engine optimization (GEO) tactic, although being easier to find on Google and in AI answers is one of its results.
+
+## Pages
+
+- [What is Client-Driven Visibility?]({{SITE_URL}}/client-driven-visibility): the definition, what the system is built from, how it compares with buying leads, and common questions
+- [About Liz Turnbaugh-Federman]({{SITE_URL}}/about-liz-turnbaugh-federman): the creator of the Client-Driven Visibility System, her background and what she teaches
+- [Home]({{SITE_URL}}/): overview and training dates with RD Training Systems
+- [My team and mentor]({{SITE_URL}}/my-team): Leslie McDonnell and The Leslie McDonnell Team at RE/MAX Suburban

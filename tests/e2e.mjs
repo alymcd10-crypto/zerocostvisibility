@@ -118,7 +118,7 @@ await step('About Liz: one H1 with the hyphenated name, required sections, full 
 });
 
 // ---- 2. Every internal link resolves, and every #anchor exists on its target page
-const pages = ['/', '/about-liz-turnbaugh-federman', '/my-team', '/book', '/privacy', '/thanks', '/attendee/', '/toolkit/'];
+const pages = ['/', '/client-driven-visibility', '/about-liz-turnbaugh-federman', '/my-team', '/book', '/privacy', '/thanks', '/attendee/', '/toolkit/'];
 const linkProblems = [];
 let linkCount = 0;
 for (const p of pages) {
@@ -210,7 +210,7 @@ await step('built pages carry the site address, the sitemap is right, robots kee
   const offers = ld['@graph'].find((n) => n['@type'] === 'ProfessionalService').makesOffer.map((o) => [o.name, o.price]);
   assert.deepEqual(offers, [['The Client-Driven Visibility Session', '297']]);
   const sitemap = await (await ctx.request.get(BASE + '/sitemap.xml')).text();
-  assert.deepEqual([...sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)].map((m) => m[1]), [`${siteUrl}/`, `${siteUrl}/about-liz-turnbaugh-federman`, `${siteUrl}/book`]);
+  assert.deepEqual([...sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)].map((m) => m[1]), [`${siteUrl}/`, `${siteUrl}/client-driven-visibility`, `${siteUrl}/about-liz-turnbaugh-federman`, `${siteUrl}/my-team`, `${siteUrl}/book`]);
   const robots = await (await ctx.request.get(BASE + '/robots.txt')).text();
   for (const path of ['/toolkit/', '/attendee/', '/thanks']) assert.ok(robots.includes(`Disallow: ${path}`), path);
 });
