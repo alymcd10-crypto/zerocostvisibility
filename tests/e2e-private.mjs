@@ -68,10 +68,10 @@ await step('POST /api/bookings returns 404 and holds no time', async () => {
 });
 
 // ---- 2. Sitemap and robots.txt
-await step('sitemap lists only /, /about-liz-turnbaugh-federman, /contact and /strategy-session', async () => {
+await step('sitemap lists only /, /client-driven-visibility, /about-liz-turnbaugh-federman, /my-team, /contact and /strategy-session', async () => {
   const xml = await (await get('/sitemap.xml')).text();
   const locs = [...xml.matchAll(/<loc>([^<]*)<\/loc>/g)].map((m) => m[1]);
-  assert.deepEqual(locs, [`${siteUrl}/`, `${siteUrl}/about-liz-turnbaugh-federman`, `${siteUrl}/contact`, `${siteUrl}/strategy-session`]);
+  assert.deepEqual(locs, [`${siteUrl}/`, `${siteUrl}/client-driven-visibility`, `${siteUrl}/about-liz-turnbaugh-federman`, `${siteUrl}/my-team`, `${siteUrl}/contact`, `${siteUrl}/strategy-session`]);
 });
 await step('robots.txt keeps its rules and adds Disallow: /book', async () => {
   const lines = (await (await get('/robots.txt')).text()).split('\n').map((l) => l.trim()).filter(Boolean);
@@ -165,7 +165,7 @@ await step('unlocked toolkit has no /book link', async () => {
 
 // ---- 4. Every page: nav, JSON-LD, internal links
 // /toolkit/ is the unlocked toolkit from here on (the cookie is set); /attendee/ is the code page.
-const pages = ['/', '/about-liz-turnbaugh-federman', '/my-team', '/contact', '/strategy-session', '/privacy', '/thanks', '/attendee/', '/toolkit/', MADE_UP];
+const pages = ['/', '/client-driven-visibility', '/about-liz-turnbaugh-federman', '/my-team', '/contact', '/strategy-session', '/privacy', '/thanks', '/attendee/', '/toolkit/', MADE_UP];
 const linkProblems = [];
 const checked = new Map();
 let linkCount = 0;
