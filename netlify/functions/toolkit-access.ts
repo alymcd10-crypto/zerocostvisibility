@@ -1,5 +1,5 @@
 import type { Config, Context } from "@netlify/functions";
-import { DEFAULT_CODE, checkCode, cookieHeader, createToken, signingSecret } from "../lib/access-token.js";
+import { DEFAULT_CODE, EVENT_CODES, checkCode, codeMatches, cookieHeader, createToken, signingSecret } from "../lib/access-token.js";
 
 const EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
@@ -39,7 +39,10 @@ export default async (req: Request, context: Context) => {
   const saved = recordAccess(email, s("source").slice(0, 60));
   if (typeof context?.waitUntil === "function") context.waitUntil(saved);
   else await saved;
-  return json({ ok: true }, 200, { "Set-Cookie": cookieHeader(token) });
+  // Names the event code that was used (they are printed on the slides), so the sign-up list
+  // can show it. A private code from TOOLKIT_CODE is never echoed back.
+  const event = EVENT_CODES.find((e) => codeMatches(s("code"), e.code))?.code ?? "";
+  return json({ ok: true, event }, 200, { "Set-Cookie": cookieHeader(token) });
 };
 
 async function recordAccess(email: string, source: string) {

@@ -150,6 +150,13 @@
         return r.json().catch(function () { return {}; }).then(function (data) {
           if (r.ok) {
             track('toolkit_unlock', { source: source });
+            // The list shows which event code was used (named by the server, e.g. RESET2026) and
+            // which QR code or link brought them. The typed code itself is still never stored.
+            try {
+              if (f['event']) f['event'].value = typeof data.event === 'string' ? data.event : '';
+              if (f['source']) f['source'].value = source;
+              if (f['campaign']) f['campaign'].value = params.get('utm_campaign') || '';
+            } catch (e4) {}
             // Adds the attendee to Liz's Netlify form list; the unlock never waits on it.
             try { submitToNetlify(gate, true).catch(function () {}); } catch (e3) {}
             try { history.scrollRestoration = 'manual'; } catch (e2) {}
